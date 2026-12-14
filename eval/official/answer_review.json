@@ -1,0 +1,489 @@
+{
+  "reviewed_at": "2026-12-15",
+  "reviewer": "Kimi-K3.1-Pro 逐题阅读问题、答案与引用依据；非政策业务专家终审",
+  "source_csv": "eval\\results\\official100-generated-20261214.csv",
+  "scope": "67 道已作答的有答案题；不含 12 道无答案题与 T38 证据缺口拒答",
+  "method": "逐题阅读问题与答案，核对政策条件、对象、数值、日期、比例和否定结论；引用级数字由 answer_audit_report.json 在同一语料索引上重放核验，疑点回看检索片段",
+  "summary": {
+    "reviewed": 67,
+    "fact_pass": 67,
+    "fact_errors": 0,
+    "citation_warnings": 2,
+    "citation_warning_questions": [
+      "D22",
+      "D39"
+    ],
+    "conclusion": "67 道答案未发现数值、对象、条件或结论错误；D22/D39 为引用完整性提醒，不影响事实正确性"
+  },
+  "answers": [
+    {
+      "id": "D01",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D02",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D03",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D04",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D05",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D06",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D07",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D08",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D09",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D10",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D11",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D12",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D13",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D14",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D15",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D16",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T01",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T02",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T03",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T04",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T05",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T06",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T07",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T08",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T09",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T10",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T11",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T12",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T13",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": "答案使用“根据片段[1]”的表述略显生硬；事实与引用无误。"
+    },
+    {
+      "id": "T14",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T15",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T16",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D21",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D22",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "warning",
+      "note": "首句“连续缴纳3年”是后文条件句的摘要，数字有依据但该首句未单独标引用；事实无误。"
+    },
+    {
+      "id": "D23",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D24",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D25",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D26",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D27",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D28",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D29",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D30",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D31",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D32",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T21",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T22",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T23",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T24",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T25",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T26",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T27",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T28",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T29",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T30",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T31",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T32",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D34",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D35",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D36",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D37",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D38",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D39",
+      "split": "dev",
+      "fact_status": "pass",
+      "citation_status": "warning",
+      "note": "关于2026年6月30日/7月1日及年满80周岁的补充句未标引用，数字均可在引用片段找到；事实无误。"
+    },
+    {
+      "id": "T34",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T35",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T36",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T37",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    },
+    {
+      "id": "T39",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "note": ""
+    }
+  ]
+}
