@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓉答 / RongQA · 政策问答</title>
+<style>
+  :root {
+    --ink: #1f2328;
+    --muted: #6a737d;
+    --line: #e3e6ea;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --accent: #1a6d5a;
+    --warn: #9a3412;
+    --warn-bg: #fff7ed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.7 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header {
+    padding: 22px 24px 18px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0 0 6px; font-size: 19px; letter-spacing: .5px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  main { max-width: 880px; margin: 0 auto; padding: 20px 24px 60px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 76px;
+    resize: vertical;
+    padding: 10px 12px;
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+  label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  select, input[type="number"] {
+    font: inherit;
+    font-size: 13px;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+  }
+  input[type="number"] { width: 62px; }
+  button {
+    font: inherit;
+    padding: 8px 20px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .55; cursor: default; }
+  #status { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .answer {
+    white-space: pre-wrap;
+    margin: 14px 0 0;
+    padding: 14px 16px;
+    background: #fbfcfd;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+  }
+  .refused {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border: 1px solid #fed7aa;
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .cite {
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 12px;
+    vertical-align: super;
+    text-decoration: none;
+  }
+  #citations { margin-top: 18px; display: grid; gap: 12px; }
+  .card {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: var(--card);
+  }
+  .card h3 { margin: 0 0 6px; font-size: 14px; }
+  .meta { color: var(--muted); font-size: 12px; margin-bottom: 8px; word-break: break-all; }
+  .meta span + span::before { content: " · "; }
+  .snippet {
+    font-size: 13px;
+    color: #333;
+    max-height: 4.8em;
+    overflow: hidden;
+    white-space: pre-wrap;
+  }
+  .snippet.open { max-height: none; }
+  .toggle {
+    margin-top: 8px;
+    padding: 3px 10px;
+    font-size: 12px;
+    background: #eef1f3;
+    color: #384048;
+  }
+  .hint { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    background: #eef7f4;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>蓉答 / RongQA <span class="badge" id="health">检查服务中</span></h1>
+  <div class="sub">成都人才 / 社保 / 公积金政策问答 · 混合检索 + RRF + 重排 · 三层拒答 · 引用可溯源</div>
+</header>
+<main>
+  <div class="panel">
+    <textarea id="question" placeholder="例如：本科毕业生落户需要什么条件？"></textarea>
+    <div class="row">
+      <label>检索模式
+        <select id="mode">
+          <option value="hybrid_rerank" selected>hybrid_rerank（混合 + 重排）</option>
+          <option value="hybrid">hybrid（混合 + RRF）</option>
+          <option value="vector">vector（仅向量通道）</option>
+        </select>
+      </label>
+      <label>Top-K <input id="topk" type="number" value="5" min="1" max="20"></label>
+      <button id="ask">提问</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <div id="result"></div>
+  <div id="citations"></div>
+  <div class="hint">配置 LLM 后由模型生成答案，未配置时为检索直出。引用卡片来自 <code>/query</code> 的 <code>citations</code> 字段，含文号、生效日期、章节与字符偏移。</div>
+</main>
+
+<script>
+const resultBox = document.getElementById('result');
+const citationsBox = document.getElementById('citations');
+const statusEl = document.getElementById('status');
+const askBtn = document.getElementById('ask');
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+}
+
+function linkCitations(answer) {
+  return escapeHtml(answer).replace(/\[(\d+)\]/g, (match, id) =>
+    `<a class="cite" data-id="${id}">[${id}]</a>`);
+}
+
+function renderCitations(citations) {
+  citationsBox.innerHTML = '';
+  citations.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = `cite-${item.id}`;
+    const metaParts = [
+      item.section ? `章节：${item.section}` : '',
+      item.doc_number ? `文号：${item.doc_number}` : '',
+      item.effective_date ? `生效：${item.effective_date}` : '',
+      item.page ? `第 ${item.page} 页` : '',
+      `字符 ${item.char_start}-${item.char_end}`,
+      `score ${item.score}`
+    ].filter(Boolean).map(part => `<span>${escapeHtml(String(part))}</span>`).join('');
+
+    card.innerHTML = `
+      <h3>[${item.id}] ${escapeHtml(item.title || '未命名文档')}</h3>
+      <div class="meta">${metaParts}</div>
+      <div class="snippet">${escapeHtml(item.text)}</div>
+      <button class="toggle">展开全文</button>
+    `;
+    card.querySelector('.toggle').addEventListener('click', event => {
+      const snippet = card.querySelector('.snippet');
+      snippet.classList.toggle('open');
+      event.target.textContent = snippet.classList.contains('open') ? '收起' : '展开全文';
+    });
+    citationsBox.appendChild(card);
+  });
+  resultBox.querySelectorAll('.cite').forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.getElementById(`cite-${link.dataset.id}`);
+      if (target) {
+        target.scrollIntoView({behavior: 'smooth', block: 'center'});
+        target.style.borderLeftColor = '#b45309';
+        setTimeout(() => { target.style.borderLeftColor = ''; }, 1200);
+      }
+    });
+  });
+}
+
+async function ask() {
+  const question = document.getElementById('question').value.trim();
+  if (!question) return;
+  askBtn.disabled = true;
+  statusEl.textContent = '检索中…';
+  resultBox.innerHTML = '';
+  citationsBox.innerHTML = '';
+  try {
+    const response = await fetch('/query', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        question,
+        mode: document.getElementById('mode').value,
+        top_k: Number(document.getElementById('topk').value)
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      resultBox.innerHTML = `<div class="refused">请求失败：${escapeHtml(JSON.stringify(data))}</div>`;
+      return;
+    }
+    if (data.refused) {
+      resultBox.innerHTML = `<div class="refused"><strong>已拒答</strong>（${escapeHtml(data.refuse_reason || '')}）<br>${escapeHtml(data.answer)}</div>`;
+    } else {
+      resultBox.innerHTML = `<div class="answer">${linkCitations(data.answer)}</div>`;
+      renderCitations(data.citations);
+    }
+    statusEl.textContent = `检索 ${data.latency_ms.retrieve}ms · 重排 ${data.latency_ms.rerank}ms · 总计 ${data.latency_ms.total}ms`;
+  } catch (error) {
+    resultBox.innerHTML = `<div class="refused">网络错误：${escapeHtml(String(error))}</div>`;
+  } finally {
+    askBtn.disabled = false;
+  }
+}
+
+askBtn.addEventListener('click', ask);
+document.getElementById('question').addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') ask();
+});
+
+fetch('/health').then(res => res.json()).then(data => {
+  document.getElementById('health').textContent = `v${data.version} · ${data.documents} 篇 / ${data.chunks} 块 · ${data.llm_configured ? 'LLM 已接入' : '本地占位'}`;
+}).catch(() => {
+  document.getElementById('health').textContent = '服务不可用';
+});
+</script>
+</body>
+</html>

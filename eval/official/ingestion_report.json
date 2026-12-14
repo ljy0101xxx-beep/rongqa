@@ -1,0 +1,741 @@
+{
+  "finished_at_utc": "2026-12-14T04:26:40.261882+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "requested": 52,
+  "succeeded": [
+    {
+      "id": "R06",
+      "title": "成都市住房和城乡建设局等4部门关于印发《成都市人才优租行动实施细则》的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/3/2/art_15396_309862.html",
+      "response": {
+        "doc_id": "b487f1dffde5",
+        "filename": "R06-成都市住房和城乡建设局等4部门关于印发成都市人才.html",
+        "title": "成都市住房和城乡建设局等4部门关于印发《成都市人才优租行动实施细则》的通知",
+        "source_type": "html",
+        "chunks": 6,
+        "characters": 2903,
+        "doc_number": "",
+        "effective_date": "2026-04-01",
+        "issuing_agency": "成都市住房和城乡建设局、中共成都市委人才工作领导小组办公室、成都市财政局、成都市人力资源和社会保障局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/3/2/art_15396_309862.html"
+      }
+    },
+    {
+      "id": "R07",
+      "title": "成都市教育局等4部门关于印发《成都市产业教授（导师）选聘实施办法》的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2023/12/26/art_15398_243901.html",
+      "response": {
+        "doc_id": "1990a97c9244",
+        "filename": "R07-成都市教育局等4部门关于印发成都市产业教授导师选.html",
+        "title": "成都市教育局等4部门关于印发《成都市产业教授（导师）选聘实施办法》的通知",
+        "source_type": "html",
+        "chunks": 12,
+        "characters": 8167,
+        "doc_number": "",
+        "effective_date": "",
+        "issuing_agency": "成都市教育局、成都市委人才工作领导小组办公室、成都市人力资源和社会保障局、成都市财政局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2023/12/26/art_15398_243901.html"
+      }
+    },
+    {
+      "id": "R09",
+      "title": "成都市人民政府办公厅关于印发成都市居住证积分管理办法的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/5/art_15398_245132.html",
+      "response": {
+        "doc_id": "e1a124418d8b",
+        "filename": "R09-成都市人民政府办公厅关于印发成都市居住证积分管理.html",
+        "title": "成都市人民政府办公厅关于印发成都市居住证积分管理办法的通知",
+        "source_type": "html",
+        "chunks": 8,
+        "characters": 5263,
+        "doc_number": "成办发〔2020〕80号",
+        "effective_date": "2024-02-20",
+        "issuing_agency": "成都市人民政府办公厅",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/5/art_15398_245132.html"
+      }
+    },
+    {
+      "id": "R10",
+      "title": "《成都市居住证积分管理办法实施细则》政策解读",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/19/art_15397_246265.html",
+      "response": {
+        "doc_id": "481673c1988b",
+        "filename": "R10-成都市居住证积分管理办法实施细则政策解读.html",
+        "title": "《成都市居住证积分管理办法实施细则》政策解读",
+        "source_type": "html",
+        "chunks": 2,
+        "characters": 746,
+        "doc_number": "",
+        "effective_date": "",
+        "issuing_agency": "成都市公安局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/19/art_15397_246265.html"
+      }
+    },
+    {
+      "id": "R11",
+      "title": "《成都市户籍迁入登记管理办法实施细则》政策解读",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/19/art_15397_246266.html",
+      "response": {
+        "doc_id": "c40589ffa9f3",
+        "filename": "R11-成都市户籍迁入登记管理办法实施细则政策解读.html",
+        "title": "《成都市户籍迁入登记管理办法实施细则》政策解读",
+        "source_type": "html",
+        "chunks": 2,
+        "characters": 773,
+        "doc_number": "成办规〔2024〕3号",
+        "effective_date": "",
+        "issuing_agency": "成都市公安局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/19/art_15397_246266.html"
+      }
+    },
+    {
+      "id": "R12",
+      "title": "成都市人民政府办公厅关于印发《成都市保障性租赁住房运营管理办法》的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/1/26/art_15396_306461.html",
+      "response": {
+        "doc_id": "dbb468fa7117",
+        "filename": "R12-成都市人民政府办公厅关于印发成都市保障性租赁住房.html",
+        "title": "成都市人民政府办公厅关于印发《成都市保障性租赁住房运营管理办法》的通知",
+        "source_type": "html",
+        "chunks": 15,
+        "characters": 10941,
+        "doc_number": "国办发〔2021〕22号",
+        "effective_date": "2026-02-24",
+        "issuing_agency": "成都市人民政府办公厅",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/1/26/art_15396_306461.html"
+      }
+    },
+    {
+      "id": "R14",
+      "title": "《关于明确成都市租赁住房租住标准进一步加强住房租赁管理工作的通知》政策解读",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/7/30/art_15397_321288.html",
+      "response": {
+        "doc_id": "027dac655f25",
+        "filename": "R14-关于明确成都市租赁住房租住标准进一步加强住房租赁.html",
+        "title": "《关于明确成都市租赁住房租住标准进一步加强住房租赁管理工作的通知》政策解读",
+        "source_type": "html",
+        "chunks": 5,
+        "characters": 2586,
+        "doc_number": "",
+        "effective_date": "",
+        "issuing_agency": "成都市住房和城乡建设局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/7/30/art_15397_321288.html"
+      }
+    },
+    {
+      "id": "R15",
+      "title": "《成都市保障性租赁住房运营管理办法》政策解读",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/1/26/art_15397_306467.html",
+      "response": {
+        "doc_id": "297df4cf5264",
+        "filename": "R15-成都市保障性租赁住房运营管理办法政策解读.html",
+        "title": "《成都市保障性租赁住房运营管理办法》政策解读",
+        "source_type": "html",
+        "chunks": 4,
+        "characters": 1889,
+        "doc_number": "成办规〔2022〕8号",
+        "effective_date": "",
+        "issuing_agency": "成都市住房和城乡建设局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/1/26/art_15397_306467.html"
+      }
+    },
+    {
+      "id": "G08",
+      "title": "成都住房公积金管理中心关于优化住房公积金贷款政策有关事项的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/9/1/art_15396_323556.html",
+      "response": {
+        "doc_id": "2d8abcafded9",
+        "filename": "G08-成都住房公积金管理中心关于优化住房公积金贷款政策.html",
+        "title": "成都住房公积金管理中心关于优化住房公积金贷款政策有关事项的通知",
+        "source_type": "html",
+        "chunks": 2,
+        "characters": 842,
+        "doc_number": "成住建发〔2026〕91号",
+        "effective_date": "2026-08-25",
+        "issuing_agency": "成都住房公积金管理中心",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/9/1/art_15396_323556.html"
+      }
+    },
+    {
+      "id": "G09",
+      "title": "成都住房公积金管理中心关于进一步优化重大疾病提取住房公积金有关事项的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/4/2/art_15396_312332.html",
+      "response": {
+        "doc_id": "a320bdaa1c13",
+        "filename": "G09-成都住房公积金管理中心关于进一步优化重大疾病提取.html",
+        "title": "成都住房公积金管理中心关于进一步优化重大疾病提取住房公积金有关事项的通知",
+        "source_type": "html",
+        "chunks": 1,
+        "characters": 478,
+        "doc_number": "",
+        "effective_date": "2026-03-25",
+        "issuing_agency": "成都住房公积金管理中心",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/4/2/art_15396_312332.html"
+      }
+    },
+    {
+      "id": "G10",
+      "title": "成都住房公积金管理委员会关于印发《成都商业性个人住房贷款转住房公积金个人住房贷款管理办法（修订）》的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/4/art_15398_300321.html",
+      "response": {
+        "doc_id": "552efa0eef62",
+        "filename": "G10-成都住房公积金管理委员会关于印发成都商业性个人住.html",
+        "title": "成都住房公积金管理委员会关于印发《成都商业性个人住房贷款转住房公积金个人住房贷款管理办法（修订）》的通知",
+        "source_type": "html",
+        "chunks": 7,
+        "characters": 3427,
+        "doc_number": "",
+        "effective_date": "",
+        "issuing_agency": "成都住房公积金管理委员会",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/4/art_15398_300321.html"
+      }
+    },
+    {
+      "id": "G11",
+      "title": "成都住房公积金管理委员会关于进一步优化住房公积金支持人才安居政策的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/4/art_15398_300322.html",
+      "response": {
+        "doc_id": "4e859e13096b",
+        "filename": "G11-成都住房公积金管理委员会关于进一步优化住房公积金.html",
+        "title": "成都住房公积金管理委员会关于进一步优化住房公积金支持人才安居政策的通知",
+        "source_type": "html",
+        "chunks": 2,
+        "characters": 614,
+        "doc_number": "",
+        "effective_date": "",
+        "issuing_agency": "成都住房公积金管理委员会",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/4/art_15398_300322.html"
+      }
+    },
+    {
+      "id": "G12",
+      "title": "《成都市灵活就业人员参加住房公积金制度试点管理办法》解读",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/25/art_15397_246765.html",
+      "response": {
+        "doc_id": "8111a64edf98",
+        "filename": "G12-成都市灵活就业人员参加住房公积金制度试点管理办法.html",
+        "title": "《成都市灵活就业人员参加住房公积金制度试点管理办法》解读",
+        "source_type": "html",
+        "chunks": 7,
+        "characters": 3191,
+        "doc_number": "",
+        "effective_date": "",
+        "issuing_agency": "成都住房公积金管理中心",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/25/art_15397_246765.html"
+      }
+    },
+    {
+      "id": "G13",
+      "title": "《成都住房公积金管理委员会关于调整住房公积金有关政策的通知》解读",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/31/art_15397_247707.html",
+      "response": {
+        "doc_id": "42b3c496cd49",
+        "filename": "G13-成都住房公积金管理委员会关于调整住房公积金有关政.html",
+        "title": "《成都住房公积金管理委员会关于调整住房公积金有关政策的通知》解读",
+        "source_type": "html",
+        "chunks": 6,
+        "characters": 1928,
+        "doc_number": "国卫人口发〔2022〕26号",
+        "effective_date": "",
+        "issuing_agency": "成都住房公积金管理委员会",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/1/31/art_15397_247707.html"
+      }
+    },
+    {
+      "id": "S07",
+      "title": "成都市医疗保障局关于长护险居家基础待遇购买专业护理服务的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c129005/2025-08/13/dfa390a375d043d88f4320e6f39df199/files/06972274c1394be0943d71ecc3137265.pdf",
+      "response": {
+        "doc_id": "9e221784e88f",
+        "filename": "S07-成都市医疗保障局关于长护险居家基础待遇购买专业护.pdf",
+        "title": "成都市医疗保障局关于长护险居家基础待遇购买专业护理服务的通知",
+        "source_type": "pdf",
+        "chunks": 3,
+        "characters": 1418,
+        "doc_number": "成医保办〔2025〕15号",
+        "effective_date": "",
+        "issuing_agency": "成都市医疗保障局",
+        "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c129005/2025-08/13/dfa390a375d043d88f4320e6f39df199/files/06972274c1394be0943d71ecc3137265.pdf"
+      }
+    },
+    {
+      "id": "S09",
+      "title": "成都市医疗保障局等6部门关于将全部中度失能人员纳入长期护理保险制度保障范围等有关事项的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/gkml/uploadfiles/1607625235320909861/1230564372493893632成医保发〔2023〕19号 （6联合）关于将全部中度失能人员纳入长期护理保险制度保障范围等有关事项的通知.pdf",
+      "response": {
+        "doc_id": "37c4fb7dd62a",
+        "filename": "S09-成都市医疗保障局等6部门关于将全部中度失能人员纳.pdf",
+        "title": "成都市医疗保障局等6部门关于将全部中度失能人员纳入长期护理保险制度保障范围等有关事项的通知",
+        "source_type": "pdf",
+        "chunks": 4,
+        "characters": 1511,
+        "doc_number": "成医保发〔2023〕19号",
+        "effective_date": "2023-08-01",
+        "issuing_agency": "成都市医疗保障局、成都市民政局、成都市财政局、成都市人力资源和社会保障局、成都市卫生健康委员会、国家税务总局成都市税务局",
+        "source_url": "https://cdyb.chengdu.gov.cn/gkml/uploadfiles/1607625235320909861/1230564372493893632成医保发〔2023〕19号 （6联合）关于将全部中度失能人员纳入长期护理保险制度保障范围等有关事项的通知.pdf"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "成都市医疗保障局关于进一步深化基本医疗保险按疾病诊断相关分组（DRG）结合点数法付费有关工作的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c128998/2026-01/05/70eca4a1cbab42e9afb5ac518b403b1c/files/151d8f5a1af04303952611fd8711cdc6.pdf",
+      "response": {
+        "doc_id": "8823a5143bac",
+        "filename": "S11-成都市医疗保障局关于进一步深化基本医疗保险按疾病.pdf",
+        "title": "成都市医疗保障局关于进一步深化基本医疗保险按疾病诊断相关分组（DRG）结合点数法付费有关工作的通知",
+        "source_type": "pdf",
+        "chunks": 11,
+        "characters": 5342,
+        "doc_number": "成医保办〔2025〕26号",
+        "effective_date": "2026-01-01",
+        "issuing_agency": "成都市医疗保障局",
+        "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c128998/2026-01/05/70eca4a1cbab42e9afb5ac518b403b1c/files/151d8f5a1af04303952611fd8711cdc6.pdf"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "成都市医疗保障局关于延长《成都市大学生门诊医疗费管理办法》施行有效期的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c129005/2025-09/08/a18a0ed0fc244aa9b847143b61043a69/files/d9bfd7890a2e47388928f2a47c3e38b8.pdf",
+      "response": {
+        "doc_id": "3c4ba4bd2aa2",
+        "filename": "S12-成都市医疗保障局关于延长成都市大学生门诊医疗费管.pdf",
+        "title": "成都市医疗保障局关于延长《成都市大学生门诊医疗费管理办法》施行有效期的通知",
+        "source_type": "pdf",
+        "chunks": 1,
+        "characters": 286,
+        "doc_number": "成医保办〔2025〕16号",
+        "effective_date": "",
+        "issuing_agency": "成都市医疗保障局",
+        "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c129005/2025-09/08/a18a0ed0fc244aa9b847143b61043a69/files/d9bfd7890a2e47388928f2a47c3e38b8.pdf"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "成都市医疗保障局关于明确一般诊疗费医保支付有关事项的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c129005/2024-03/27/f118532959934c3181a33e6ccf1bed1a/files/f93b61415da0481ab78ef927ce7bdea1.pdf",
+      "response": {
+        "doc_id": "6a4ff0e1154d",
+        "filename": "S15-成都市医疗保障局关于明确一般诊疗费医保支付有关事.pdf",
+        "title": "成都市医疗保障局关于明确一般诊疗费医保支付有关事项的通知",
+        "source_type": "pdf",
+        "chunks": 1,
+        "characters": 491,
+        "doc_number": "成医保发〔2024〕8号",
+        "effective_date": "2024-05-01",
+        "issuing_agency": "成都市医疗保障局",
+        "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c129005/2024-03/27/f118532959934c3181a33e6ccf1bed1a/files/f93b61415da0481ab78ef927ce7bdea1.pdf"
+      }
+    },
+    {
+      "id": "S16",
+      "title": "成都市医疗保障局国家税务总局成都市税务局关于印发《成都市大病医疗互助补充保险实施细则》的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/gkml/uploadfiles/1607625235320909861/1230565011399639040%E6%88%90%E5%8C%BB%E4%BF%9D%E5%8F%91%E3%80%942023%E3%80%9527%E5%8F%B7%EF%BC%882%E9%83%A8%E9%97%A8%EF%BC%89%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E3%80%8A%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A7%E7%97%85%E5%8C%BB%E7%96%97%E4%BA%92%E5%8A%A9%E8%A1%A5%E5%85%85%E4%BF%9D%E9%99%A9%E5%AE%9E%E6%96%BD%E7%BB%86%E5%88%99%E3%80%8B%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+      "response": {
+        "doc_id": "21d94fdd9326",
+        "filename": "S16-成都市医疗保障局国家税务总局成都市税务局关于印发.pdf",
+        "title": "成都市医疗保障局国家税务总局成都市税务局关于印发《成都市大病医疗互助补充保险实施细则》的通知",
+        "source_type": "pdf",
+        "chunks": 4,
+        "characters": 1924,
+        "doc_number": "成医保发〔2023〕27号",
+        "effective_date": "2023-12-17",
+        "issuing_agency": "成都市医疗保障局、国家税务总局成都市税务局",
+        "source_url": "https://cdyb.chengdu.gov.cn/gkml/uploadfiles/1607625235320909861/1230565011399639040%E6%88%90%E5%8C%BB%E4%BF%9D%E5%8F%91%E3%80%942023%E3%80%9527%E5%8F%B7%EF%BC%882%E9%83%A8%E9%97%A8%EF%BC%89%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E3%80%8A%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A7%E7%97%85%E5%8C%BB%E7%96%97%E4%BA%92%E5%8A%A9%E8%A1%A5%E5%85%85%E4%BF%9D%E9%99%A9%E5%AE%9E%E6%96%BD%E7%BB%86%E5%88%99%E3%80%8B%E7%9A%84%E9%80%9A%E7%9F%A5.pdf"
+      }
+    },
+    {
+      "id": "S17",
+      "title": "成都市医疗保障局等4部门关于做好成都市2025年城乡居民基本医疗保险、长期护理保险和大病医疗互助补充保险参保缴费相关工作的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/gkml/uploadfiles/1607625235320909861/1329795694491336704%E6%88%90%E5%8C%BB%E4%BF%9D%E5%8F%91%E3%80%942024%E3%80%9526%E5%8F%B7%20%EF%BC%884%E9%83%A8%E9%97%A8%EF%BC%89%E5%85%B3%E4%BA%8E%E6%88%90%E9%83%BD%E5%B8%822025%E5%B9%B4%E5%9F%8E%E4%B9%A1%E5%B1%85%E6%B0%91%E5%9F%BA%E6%9C%AC%E5%8C%BB%E7%96%97%E4%BF%9D%E9%99%A9%E3%80%81%E9%95%BF%E6%9C%9F%E6%8A%A4%E7%90%86%E4%BF%9D%E9%99%A9%E5%92%8C%E5%A4%A7%E7%97%85%E5%8C%BB%E7%96%97%E4%BA%92%E5%8A%A9%E8%A1%A5%E5%85%85%E4%BF%9D%E9%99%A9%E5%8F%82%E4%BF%9D%E7%BC%B4%E8%B4%B9%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+      "response": {
+        "doc_id": "ec582af144e1",
+        "filename": "S17-成都市医疗保障局等4部门关于做好成都市2025年.pdf",
+        "title": "成都市医疗保障局等4部门关于做好成都市2025年城乡居民基本医疗保险、长期护理保险和大病医疗互助补充保险参保缴费相关工作的通知",
+        "source_type": "pdf",
+        "chunks": 8,
+        "characters": 3270,
+        "doc_number": "成医保发〔2024〕26号",
+        "effective_date": "",
+        "issuing_agency": "成都市医疗保障局、成都市教育局、成都市财政局、国家税务总局成都市税务局",
+        "source_url": "https://cdyb.chengdu.gov.cn/gkml/uploadfiles/1607625235320909861/1329795694491336704%E6%88%90%E5%8C%BB%E4%BF%9D%E5%8F%91%E3%80%942024%E3%80%9526%E5%8F%B7%20%EF%BC%884%E9%83%A8%E9%97%A8%EF%BC%89%E5%85%B3%E4%BA%8E%E6%88%90%E9%83%BD%E5%B8%822025%E5%B9%B4%E5%9F%8E%E4%B9%A1%E5%B1%85%E6%B0%91%E5%9F%BA%E6%9C%AC%E5%8C%BB%E7%96%97%E4%BF%9D%E9%99%A9%E3%80%81%E9%95%BF%E6%9C%9F%E6%8A%A4%E7%90%86%E4%BF%9D%E9%99%A9%E5%92%8C%E5%A4%A7%E7%97%85%E5%8C%BB%E7%96%97%E4%BA%92%E5%8A%A9%E8%A1%A5%E5%85%85%E4%BF%9D%E9%99%A9%E5%8F%82%E4%BF%9D%E7%BC%B4%E8%B4%B9%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf"
+      }
+    },
+    {
+      "id": "S18",
+      "title": "成都市人民政府办公厅关于调整城乡居民基本医疗保险、大病医疗互助补充保险及重特大疾病医疗保险有关政策的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c128998/2020-07/29/c4443a9949ef4504b8ea29009de643cb/files/db5d189f2afa49ab97c32d73846102d1.pdf",
+      "response": {
+        "doc_id": "d418aac8351e",
+        "filename": "S18-成都市人民政府办公厅关于调整城乡居民基本医疗保险.pdf",
+        "title": "成都市人民政府办公厅关于调整城乡居民基本医疗保险、大病医疗互助补充保险及重特大疾病医疗保险有关政策的通知",
+        "source_type": "pdf",
+        "chunks": 4,
+        "characters": 1913,
+        "doc_number": "",
+        "effective_date": "",
+        "issuing_agency": "成都市人民政府办公厅",
+        "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c128998/2020-07/29/c4443a9949ef4504b8ea29009de643cb/files/db5d189f2afa49ab97c32d73846102d1.pdf"
+      }
+    },
+    {
+      "id": "S19",
+      "title": "成都市劳动和社会保障局关于印发《成都市工伤职工停工留薪期管理办法（暂行）》的通知",
+      "source_url": "https://cdhrss.chengdu.gov.cn/cdrsj/uploads/20180813143511eura41poknn.pdf",
+      "response": {
+        "doc_id": "550c5e25becf",
+        "filename": "S19-成都市劳动和社会保障局关于印发成都市工伤职工停工.pdf",
+        "title": "成都市劳动和社会保障局关于印发《成都市工伤职工停工留薪期管理办法（暂行）》的通知",
+        "source_type": "pdf",
+        "chunks": 26,
+        "characters": 12861,
+        "doc_number": "成劳社发〔2005〕74号",
+        "effective_date": "",
+        "issuing_agency": "成都市劳动和社会保障局",
+        "source_url": "https://cdhrss.chengdu.gov.cn/cdrsj/uploads/20180813143511eura41poknn.pdf"
+      }
+    },
+    {
+      "id": "S20",
+      "title": "成都市人力资源和社会保障局等4部门关于发布成都市2025年企业工资指导线的通知",
+      "source_url": "https://cdhrss.chengdu.gov.cn/cdrsj/c109727/2025-12/22/8adf29dbfdca4628a340c14b6a2c7754/files/1242c58948bc4a00897582606a5cf7df.pdf",
+      "response": {
+        "doc_id": "21aa661b6f82",
+        "filename": "S20-成都市人力资源和社会保障局等4部门关于发布成都市.pdf",
+        "title": "成都市人力资源和社会保障局等4部门关于发布成都市2025年企业工资指导线的通知",
+        "source_type": "pdf",
+        "chunks": 3,
+        "characters": 1380,
+        "doc_number": "成人社发〔2025〕8号",
+        "effective_date": "",
+        "issuing_agency": "成都市人力资源和社会保障局等4部门",
+        "source_url": "https://cdhrss.chengdu.gov.cn/cdrsj/c109727/2025-12/22/8adf29dbfdca4628a340c14b6a2c7754/files/1242c58948bc4a00897582606a5cf7df.pdf"
+      }
+    },
+    {
+      "id": "S21",
+      "title": "成都市医疗保障局关于印发《成都市医疗保险按药品保障管理办法》的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/26/art_15396_301861.html",
+      "response": {
+        "doc_id": "664eb5152853",
+        "filename": "S21-成都市医疗保障局关于印发成都市医疗保险按药品保障.html",
+        "title": "成都市医疗保障局关于印发《成都市医疗保险按药品保障管理办法》的通知",
+        "source_type": "html",
+        "chunks": 10,
+        "characters": 4319,
+        "doc_number": "中发〔2020〕5号",
+        "effective_date": "2025-11-21",
+        "issuing_agency": "成都市医疗保障局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/26/art_15396_301861.html"
+      }
+    },
+    {
+      "id": "S22",
+      "title": "成都市医疗保障局等3部门关于成都市大病医疗互助补充保险门诊慢特病待遇保障有关问题的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/13/art_15396_301061.html",
+      "response": {
+        "doc_id": "7af9b109f076",
+        "filename": "S22-成都市医疗保障局等3部门关于成都市大病医疗互助补.html",
+        "title": "成都市医疗保障局等3部门关于成都市大病医疗互助补充保险门诊慢特病待遇保障有关问题的通知",
+        "source_type": "html",
+        "chunks": 4,
+        "characters": 1569,
+        "doc_number": "川医保规〔2024〕11号",
+        "effective_date": "2026-01-01",
+        "issuing_agency": "成都市医疗保障局、成都市财政局、成都市卫生健康委员会",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/13/art_15396_301061.html"
+      }
+    },
+    {
+      "id": "S23",
+      "title": "重庆市医疗保障局成都市医疗保障局关于延长《成渝两地职工基本医疗保险缴费年限互认管理办法（暂行）》施行有效期的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/3/2/art_15396_309865.html",
+      "response": {
+        "doc_id": "b057969e97ce",
+        "filename": "S23-重庆市医疗保障局成都市医疗保障局关于延长成渝两地.html",
+        "title": "重庆市医疗保障局成都市医疗保障局关于延长《成渝两地职工基本医疗保险缴费年限互认管理办法（暂行）》施行有效期的通知",
+        "source_type": "html",
+        "chunks": 1,
+        "characters": 393,
+        "doc_number": "渝医保发〔2023〕41号",
+        "effective_date": "",
+        "issuing_agency": "重庆市医疗保障局、成都市医疗保障局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/3/2/art_15396_309865.html"
+      }
+    },
+    {
+      "id": "S24",
+      "title": "成都市医疗保障局成都市卫生健康委员会关于开展紧密型县域医共体医保基金总额付费试点工作的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/11/5/art_15396_328819.html",
+      "response": {
+        "doc_id": "01c7dd59318d",
+        "filename": "S24-成都市医疗保障局成都市卫生健康委员会关于开展紧密.html",
+        "title": "成都市医疗保障局成都市卫生健康委员会关于开展紧密型县域医共体医保基金总额付费试点工作的通知",
+        "source_type": "html",
+        "chunks": 5,
+        "characters": 2429,
+        "doc_number": "医保发〔2026〕7号",
+        "effective_date": "2027-01-01",
+        "issuing_agency": "成都市医疗保障局、成都市卫生健康委员会",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/11/5/art_15396_328819.html"
+      }
+    },
+    {
+      "id": "S25",
+      "title": "成都市人民政府办公厅关于再次延长调整城乡居民基本医疗保险、大病医疗互助补充保险及重特大疾病医疗保险有关政策的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/26/art_15396_301858.html",
+      "response": {
+        "doc_id": "9930907acdd4",
+        "filename": "S25-成都市人民政府办公厅关于再次延长调整城乡居民基本.html",
+        "title": "成都市人民政府办公厅关于再次延长调整城乡居民基本医疗保险、大病医疗互助补充保险及重特大疾病医疗保险有关政策的通知",
+        "source_type": "html",
+        "chunks": 1,
+        "characters": 279,
+        "doc_number": "成办函〔2019〕79号",
+        "effective_date": "",
+        "issuing_agency": "成都市人民政府办公厅",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/26/art_15396_301858.html"
+      }
+    },
+    {
+      "id": "S26",
+      "title": "成都市民政局等6部门关于印发《成都市养老机构预收费管理实施细则》的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2026/7/30/art_15396_321284.html",
+      "response": {
+        "doc_id": "564b2b580f34",
+        "filename": "S26-成都市民政局等6部门关于印发成都市养老机构预收费.html",
+        "title": "成都市民政局等6部门关于印发《成都市养老机构预收费管理实施细则》的通知",
+        "source_type": "html",
+        "chunks": 13,
+        "characters": 5801,
+        "doc_number": "民发〔2024〕19号",
+        "effective_date": "2026-08-01",
+        "issuing_agency": "成都市民政局等6部门",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2026/7/30/art_15396_321284.html"
+      }
+    },
+    {
+      "id": "S27",
+      "title": "成都市残疾退役军人医疗保障实施办法",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/3/26/art_15398_252240.html",
+      "response": {
+        "doc_id": "73474dd9431a",
+        "filename": "S27-成都市残疾退役军人医疗保障实施办法.html",
+        "title": "成都市残疾退役军人医疗保障实施办法",
+        "source_type": "html",
+        "chunks": 11,
+        "characters": 5003,
+        "doc_number": "川退役军人发〔2022〕119号",
+        "effective_date": "",
+        "issuing_agency": "成都市退役军人事务局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/3/26/art_15398_252240.html"
+      }
+    },
+    {
+      "id": "S28",
+      "title": "成都市民政局等3部门关于印发《关于进一步完善成都市重度残疾人护理补贴制度的方案》的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/3/11/art_15398_251638.html",
+      "response": {
+        "doc_id": "1370e8b382e4",
+        "filename": "S28-成都市民政局等3部门关于印发关于进一步完善成都市.html",
+        "title": "成都市民政局等3部门关于印发《关于进一步完善成都市重度残疾人护理补贴制度的方案》的通知",
+        "source_type": "html",
+        "chunks": 13,
+        "characters": 7806,
+        "doc_number": "民发〔2021〕70号",
+        "effective_date": "",
+        "issuing_agency": "成都市民政局、成都市财政局、成都市残疾人联合会",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/3/11/art_15398_251638.html"
+      }
+    },
+    {
+      "id": "S29",
+      "title": "成都市医疗保障局成都市卫生健康委员会关于成都市公立医疗机构医疗服务价格调整有关事项的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/4/15/art_15398_254415.html",
+      "response": {
+        "doc_id": "ec1b9d7ec737",
+        "filename": "S29-成都市医疗保障局成都市卫生健康委员会关于成都市公.html",
+        "title": "成都市医疗保障局成都市卫生健康委员会关于成都市公立医疗机构医疗服务价格调整有关事项的通知",
+        "source_type": "html",
+        "chunks": 5,
+        "characters": 1999,
+        "doc_number": "川医保规〔2022〕11号",
+        "effective_date": "2024-05-01",
+        "issuing_agency": "成都市医疗保障局、成都市卫生健康委员会",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/4/15/art_15398_254415.html"
+      }
+    },
+    {
+      "id": "S30",
+      "title": "成都市住房和城乡建设局关于进一步规范成都市建设领域农民工工资支付工作的通知",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2024/2/20/art_15398_251476.html",
+      "response": {
+        "doc_id": "89c1ffd3240c",
+        "filename": "S30-成都市住房和城乡建设局关于进一步规范成都市建设领.html",
+        "title": "成都市住房和城乡建设局关于进一步规范成都市建设领域农民工工资支付工作的通知",
+        "source_type": "html",
+        "chunks": 12,
+        "characters": 8638,
+        "doc_number": "",
+        "effective_date": "2024-04-01",
+        "issuing_agency": "成都市住房和城乡建设局",
+        "source_url": "https://cds.sczwfw.gov.cn/art/2024/2/20/art_15398_251476.html"
+      }
+    },
+    {
+      "id": "S31",
+      "title": "成都市医疗保障局关于加快推进高效办成一件事提升全市医保公共服务效能的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/gkml/uploadfiles/1607625235320909861/1260647104993296384成医保发〔2024〕20号 关于加快推进“高效办成一件事”提升全市医保公共服务效能的通知.pdf",
+      "response": {
+        "doc_id": "efcdc932bfab",
+        "filename": "S31-成都市医疗保障局关于加快推进高效办成一件事提升全.pdf",
+        "title": "成都市医疗保障局关于加快推进高效办成一件事提升全市医保公共服务效能的通知",
+        "source_type": "pdf",
+        "chunks": 22,
+        "characters": 10989,
+        "doc_number": "成医保发〔2024〕20号",
+        "effective_date": "",
+        "issuing_agency": "成都市医疗保障局",
+        "source_url": "https://cdyb.chengdu.gov.cn/gkml/uploadfiles/1607625235320909861/1260647104993296384成医保发〔2024〕20号 关于加快推进“高效办成一件事”提升全市医保公共服务效能的通知.pdf"
+      }
+    }
+  ],
+  "duplicates": [
+    {
+      "id": "R01",
+      "title": "成都市人民政府办公厅关于印发成都市户籍迁入登记管理办法的通知",
+      "source_url": "https://www.chengdu.gov.cn/gkml/uploadfiles/1607625235320909825/1374406980667441152%E6%88%90%E5%8A%9E%E8%A7%84%E3%80%942024%E3%80%953%E5%8F%B7.pdf",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=0b3380273a0c）"
+      }
+    },
+    {
+      "id": "R02",
+      "title": "成都市引进急需紧缺人才实施办法",
+      "source_url": "https://cdhrss.chengdu.gov.cn/gkml/xzgfxwj/1455608895752896512.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=194055cbd3c3）"
+      }
+    },
+    {
+      "id": "R03",
+      "title": "成都市人才分类认定实施办法",
+      "source_url": "https://cdhrss.chengdu.gov.cn/gkml/xzgfxwj/1511404749709115392.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=92271848ac64）"
+      }
+    },
+    {
+      "id": "R04",
+      "title": "成都市优秀海外人才创新创业资助实施办法",
+      "source_url": "https://cdhrss.chengdu.gov.cn/gkml/xzgfxwj/1511403345246420992.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=a1ec6057ba4a）"
+      }
+    },
+    {
+      "id": "R05",
+      "title": "成都市人力资源和社会保障局关于做好创业补贴经办服务工作的通知",
+      "source_url": "https://cdhrss.chengdu.gov.cn/gkml/qtwj/1511387864695308288.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=a237537966a1）"
+      }
+    },
+    {
+      "id": "S01",
+      "title": "关于2026年度城乡居民基本养老保险缴费金额的通知",
+      "source_url": "https://cdhrss.chengdu.gov.cn/gkml/qtwj/1457366928350773248.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=3d511d9c6662）"
+      }
+    },
+    {
+      "id": "S02",
+      "title": "失业保险金可以领取多久？",
+      "source_url": "https://cdhrss.chengdu.gov.cn/cdrsj/c109905/2024-05/20/content_2eb12df4d66945f29fe2e42c83c791f8.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=1f8237a271b2）"
+      }
+    },
+    {
+      "id": "S03",
+      "title": "成都市基本医疗保险门诊慢特病实施细则",
+      "source_url": "https://cds.sczwfw.gov.cn/art/2025/11/13/art_15396_301059.html",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=630fd618260d）"
+      }
+    },
+    {
+      "id": "S04",
+      "title": "关于做好成都市2026年城乡居民基本医疗保险、长期护理保险和大病医疗互助补充保险参保缴费相关工作的通知",
+      "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c128998/2025-10/23/eb5d7aed0315413bac090c7c008c5a17/files/84bbd8449aec4a5595ea31105b6664eb.pdf",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=5b5957edfac5）"
+      }
+    },
+    {
+      "id": "S05",
+      "title": "成都市重特大疾病医疗保险和救助制度实施办法",
+      "source_url": "https://cdyb.chengdu.gov.cn/ylbzj/c128992/2024-04/15/dfdb5bea26024b33a1dd352d5f072414/files/7fb61bc1a1b84485b6f658b100a25238.pdf",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=6b5b5060198e）"
+      }
+    },
+    {
+      "id": "G01",
+      "title": "成都住房公积金提取管理办法（2026年修订）",
+      "source_url": "https://cdzfgjj.chengdu.gov.cn/gkml/qtwj/1552376331260395520.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=c20e13ecd3d3）"
+      }
+    },
+    {
+      "id": "G02",
+      "title": "成都住房公积金个人住房贷款管理办法（2026年修订）",
+      "source_url": "https://cdzfgjj.chengdu.gov.cn/gkml/qtwj/1552011397603262464.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=e2092ef5f490）"
+      }
+    },
+    {
+      "id": "G03",
+      "title": "成都住房公积金缴存管理办法（2026年修订）",
+      "source_url": "https://cdzfgjj.chengdu.gov.cn/gkml/qtwj/1552364359856947200.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=995b36d24a32）"
+      }
+    },
+    {
+      "id": "G04",
+      "title": "成都住房公积金管理委员会关于调整成都住房公积金缴存基数及租房提取额度的通知",
+      "source_url": "https://cdzfgjj.chengdu.gov.cn/gkml/qtwj/1534506168435605504.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=f602fa791a16）"
+      }
+    },
+    {
+      "id": "G05",
+      "title": "成都住房公积金管理委员会关于支持装修和物业费提取住房公积金的通知",
+      "source_url": "https://cdzfgjj.chengdu.gov.cn/gkml/qtwj/1552379116559269888.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=14a2f2b46427）"
+      }
+    },
+    {
+      "id": "G06",
+      "title": "成都住房公积金管理中心关于下调个人住房公积金贷款利率的通知",
+      "source_url": "https://cdzfgjj.chengdu.gov.cn/gkml/qtwj/1372253193903276032.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=426397ec50eb）"
+      }
+    },
+    {
+      "id": "G07",
+      "title": "成都住房公积金管理中心关于调整住房公积金贷款有关政策的通知",
+      "source_url": "https://www.chengdu.gov.cn/cdsrmzf/c181717/2026-05/09/content_f6b803fffea24e3899e24570bd1e8449.shtml",
+      "response": {
+        "detail": "正文内容重复，已入库（doc_id=eff6266c2408）"
+      }
+    }
+  ],
+  "failed": []
+}

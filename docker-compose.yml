@@ -1,0 +1,25 @@
+name: rongqa
+
+services:
+  api:
+    build: .
+    image: rongqa-rag:0.2.0
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: prod
+      HOST: 0.0.0.0
+      PORT: "8000"
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/data/uploads
+      INDEX_FILE: /app/data/index/chunks.json
+      TRACE_FILE: /app/logs/trace.jsonl
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.2}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-800}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped

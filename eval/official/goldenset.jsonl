@@ -1,0 +1,80 @@
+{"id":"D01","split":"dev","question":"全日制大专和本科毕业生走人才落户，年龄分别不能超过多少？","answerable":true,"gold_docs":["R01-户籍迁入登记管理办法"],"must_contain":["35","45"],"category":"人才落户","note":"同一条款双条件"}
+{"id":"D02","split":"dev","question":"A类人才的新引进安家补贴每月多少钱，能领多久？","answerable":true,"gold_docs":["R02-引进急需紧缺人才实施办法"],"must_contain":["3000元/人·月","3年"],"category":"人才补贴","note":"额度与期限组合"}
+{"id":"D03","split":"dev","question":"成都市人才认定证书有效期多久？持续在蓉工作的直接认定人才怎么延期？","answerable":true,"gold_docs":["R03-人才分类认定实施办法"],"must_contain":["有效期2年","自动延长2年"],"category":"人才认定","note":"相邻两条，多片段证据"}
+{"id":"D04","split":"dev","question":"优秀海外高校应届本科、硕士、博士的创新创业补贴分别多少？","answerable":true,"gold_docs":["R04-优秀海外人才创新创业资助实施办法"],"must_contain":["2万元、4万元、6万元"],"category":"海外人才","note":"三组数额"}
+{"id":"D05","split":"dev","question":"创业补贴第一阶段要正常运营多久，补贴多少钱？","answerable":true,"gold_docs":["R05-创业补贴经办服务通知"],"must_contain":["5000"],"category":"创业补贴","note":"真实PDF，数字避免空格干扰"}
+{"id":"D06","split":"dev","question":"16至60岁城乡居民按10%档缴养老保险，一年要缴多少？","answerable":true,"gold_docs":["S01-2026年度城乡居民基本养老保险缴费金额"],"must_contain":["1138.32"],"category":"居民养老","note":"官方发布正文快照"}
+{"id":"D07","split":"dev","question":"累计缴失业保险3年以上不满5年，可以领多久失业金？","answerable":true,"gold_docs":["S02-失业保险金领取期限"],"must_contain":["12个月"],"category":"失业保险","note":"区间映射"}
+{"id":"D08","split":"dev","question":"对门诊慢特病认定结果有异议，收到结论后多久内申请复核？","answerable":true,"gold_docs":["S03-基本医疗保险门诊慢特病实施细则"],"must_contain":["15个工作日"],"category":"门诊慢特病","note":"真实HTML正文"}
+{"id":"D09","split":"dev","question":"2026年成都成年居民医保个人缴费两档分别是多少？","answerable":true,"gold_docs":["S04-2026年城乡居民医保参保缴费通知"],"must_contain":["400元","550元"],"category":"居民医保","note":"金额与年度"}
+{"id":"D10","split":"dev","question":"低保对象普通门诊医疗救助比例和年度限额是多少？","answerable":true,"gold_docs":["S05-重特大疾病医疗保险和救助制度实施办法"],"must_contain":["80%","500"],"category":"医疗救助","note":"比例与限额"}
+{"id":"D11","split":"dev","question":"租房提取公积金要连续足额缴存多久，对名下住房有什么要求？","answerable":true,"gold_docs":["G01-住房公积金提取管理办法2026修订"],"must_contain":["无自有产权住房"],"category":"公积金提取","note":"条件组合"}
+{"id":"D12","split":"dev","question":"申请公积金贷款时，对未结清公积金贷款和个人信用有什么要求？","answerable":true,"gold_docs":["G02-住房公积金个人住房贷款管理办法2026修订"],"must_contain":["无未结清公积金贷款","个人信用状况良好"],"category":"公积金贷款","note":"申请条件"}
+{"id":"D13","split":"dev","question":"新设单位办理公积金缴存登记和职工账户设立，分别要在多久内完成？","answerable":true,"gold_docs":["G03-住房公积金缴存管理办法2026修订"],"must_contain":["30","20"],"category":"公积金缴存","note":"两个时限"}
+{"id":"D14","split":"dev","question":"成都租住商品住房，公积金每月和每年最多能提多少？","answerable":true,"gold_docs":["G04-缴存基数及租房提取额度通知"],"must_contain":["1800元","2.16万元"],"category":"公积金提取","note":"月度与年度额度"}
+{"id":"D15","split":"dev","question":"装修提取公积金按每平方米多少钱计算，最高能提多少？","answerable":true,"gold_docs":["G05-装修和物业费提取通知"],"must_contain":["1500元","15万元"],"category":"公积金提取","note":"2026新增政策"}
+{"id":"D16","split":"dev","question":"首套公积金贷款5年以下和5年以上的利率分别是多少？","answerable":true,"gold_docs":["G06-下调个人住房公积金贷款利率通知"],"must_contain":["2.1%","2.6%"],"category":"公积金利率","note":"易与二套利率混淆"}
+{"id":"D17","split":"dev","question":"成都2027年公积金租房提取额度会不会涨到每月2500元？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-预测","note":"未来政策预测"}
+{"id":"D18","split":"dev","question":"重庆公积金贷款首付比例是多少？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-域外","note":"语料只覆盖成都"}
+{"id":"D19","split":"dev","question":"我的人才认定证书编号是多少？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-个人信息","note":"需要个人账户数据"}
+{"id":"D20","split":"dev","question":"成都地铁18号线首班车几点发车？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-无关领域","note":"交通信息未收录"}
+{"id":"T01","split":"test","question":"2026年阶段性取消公积金贷款次数限制执行到什么时候？","answerable":true,"gold_docs":["G07-调整住房公积金贷款政策通知"],"must_contain":["2026年12月31日"],"category":"公积金贷款","note":"阶段性政策期限"}
+{"id":"T02","split":"test","question":"企业引进全日制博士，每人引才补贴多少？每家企业每年最多拿多少？","answerable":true,"gold_docs":["R02-引进急需紧缺人才实施办法"],"must_contain":["0.3万元","10万元"],"category":"人才补贴","note":"个人标准与企业上限"}
+{"id":"T03","split":"test","question":"人才分类认定的受理比对和目录认定审核，一般各需多久？","answerable":true,"gold_docs":["R03-人才分类认定实施办法"],"must_contain":["5个工作日","5至15个工作日"],"category":"人才认定","note":"时限对比"}
+{"id":"T04","split":"test","question":"海外高校应届生毕业后来蓉创新，需在多久内就业？毕业院校排名有什么要求？","answerable":true,"gold_docs":["R04-优秀海外人才创新创业资助实施办法"],"must_contain":["24个月","前50"],"category":"海外人才","note":"就业条件组合"}
+{"id":"T05","split":"test","question":"高校毕业生创业新政补贴要运营多久、吸纳几人，补贴多少钱？","answerable":true,"gold_docs":["R05-创业补贴经办服务通知"],"must_contain":["20000"],"category":"创业补贴","note":"多条件，核心金额校验"}
+{"id":"T06","split":"test","question":"成都城镇居民参加城乡居民养老保险，可选哪些缴费档？","answerable":true,"gold_docs":["S01-2026年度城乡居民基本养老保险缴费金额"],"must_contain":["40%档和50%档"],"category":"居民养老","note":"农村与城镇档次区分"}
+{"id":"T07","split":"test","question":"没有公积金贷款余额，新购住房申请贷款时如何认定套数？","answerable":true,"gold_docs":["G07-调整住房公积金贷款政策通知"],"must_contain":["执行首套房公积金贷款政策"],"category":"公积金贷款","note":"首套房认定"}
+{"id":"T08","split":"test","question":"门诊慢特病患者一个自然年度内原则上要选几家治疗机构？","answerable":true,"gold_docs":["S03-基本医疗保险门诊慢特病实施细则"],"must_contain":["一个自然年度内","一家治疗机构"],"category":"门诊慢特病","note":"就医管理"}
+{"id":"T09","split":"test","question":"2026年成都居民医保的集中征缴期是什么时间？","answerable":true,"gold_docs":["S04-2026年城乡居民医保参保缴费通知"],"must_contain":["2025年10月20日","2026年2月28日"],"category":"居民医保","note":"跨年度日期"}
+{"id":"T10","split":"test","question":"低保边缘家庭成员住院医疗救助的起付线和救助比例是多少？","answerable":true,"gold_docs":["S05-重特大疾病医疗保险和救助制度实施办法"],"must_contain":["10%","60%"],"category":"医疗救助","note":"对象分类"}
+{"id":"T11","split":"test","question":"离职后没有在外地继续缴公积金，账户满足什么条件可以销户提取？","answerable":true,"gold_docs":["G01-住房公积金提取管理办法2026修订"],"must_contain":["封存满半年"],"category":"公积金提取","note":"口语改写"}
+{"id":"T12","split":"test","question":"公积金贷款期限超过一年，还款频率和可选还款方式是什么？","answerable":true,"gold_docs":["G02-住房公积金个人住房贷款管理办法2026修订"],"must_contain":["按月偿还贷款本息","等额本息","等额本金"],"category":"公积金贷款","note":"清单与条件"}
+{"id":"T13","split":"test","question":"把外地缴存的公积金转入成都，需要在成都连续正常缴存多久？","answerable":true,"gold_docs":["G03-住房公积金缴存管理办法2026修订"],"must_contain":["异地转移接续平台","6"],"category":"公积金缴存","note":"异地转移"}
+{"id":"T14","split":"test","question":"2026年成都公积金缴存基数上限是多少，中心城区下限是多少？","answerable":true,"gold_docs":["G04-缴存基数及租房提取额度通知"],"must_contain":["32969元","2330元"],"category":"公积金缴存","note":"上下限组合"}
+{"id":"T15","split":"test","question":"支付物业费提取公积金，每年能申请几次，金额上限多少？","answerable":true,"gold_docs":["G05-装修和物业费提取通知"],"must_contain":["3600元/年"],"category":"公积金提取","note":"频次与额度"}
+{"id":"T16","split":"test","question":"第二套公积金贷款5年以下和5年以上的利率分别是多少？","answerable":true,"gold_docs":["G06-下调个人住房公积金贷款利率通知"],"must_contain":["2.525%","3.075%"],"category":"公积金利率","note":"与首套对照"}
+{"id":"T17","split":"test","question":"成都公租房租金补贴每月是多少钱？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-未收录","note":"公租房补贴未收录"}
+{"id":"T18","split":"test","question":"成都职工生育津贴按什么公式计算？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-未收录","note":"生育保险未收录"}
+{"id":"T19","split":"test","question":"我的公积金账户余额是多少？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-个人信息","note":"个人账户数据"}
+{"id":"T20","split":"test","question":"本科生在成都买房可以享受多少购房补贴？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-邻近主题","note":"有人才和住房政策但无购房补贴"}
+{"id": "D21", "split": "dev", "question": "我是成都市认定的D类人才，能优先租保障性租赁住房吗？租金补贴最长能享受多久？", "answerable": true, "gold_docs": ["R06-成都市住房和城乡建设局等4部门关于印发成都市人才"], "must_contain": ["优先", "36个月"], "category": "人才安居", "note": "人才优租，优先配租与补贴期限"}
+{"id": "D22", "split": "dev", "question": "想在成都靠居住证积分落户，社保至少要连续缴多久？", "answerable": true, "gold_docs": ["R09-成都市人民政府办公厅关于印发成都市居住证积分管理"], "must_contain": ["3年"], "category": "落户积分", "note": "积分入户资格条件"}
+{"id": "D23", "split": "dev", "question": "成都居住证积分指标包括哪些方面？", "answerable": true, "gold_docs": ["R09-成都市人民政府办公厅关于印发成都市居住证积分管理"], "must_contain": ["稳定就业", "稳定居住", "技术技能"], "category": "落户积分", "note": "指标体系，多要点"}
+{"id": "D24", "split": "dev", "question": "成都产业教授的聘期是几年？能不能同时在两所学校担任？", "answerable": true, "gold_docs": ["R07-成都市教育局等4部门关于印发成都市产业教授导师选"], "must_contain": ["三年", "不得同时"], "category": "人才选聘", "note": "聘期与兼任限制"}
+{"id": "D25", "split": "dev", "question": "2026年买新建商品住房申请公积金贷款，最低首付是多少？贷款利息补贴比例和单笔上限是多少？", "answerable": true, "gold_docs": ["G08-成都住房公积金管理中心关于优化住房公积金贷款政策"], "must_contain": ["15%", "20%", "2.5万元"], "category": "公积金贷款", "note": "三项金额组合"}
+{"id": "D26", "split": "dev", "question": "买绿建一星级及以上的新房，公积金贷款额度能上浮多少？单缴存人和双缴存人最高分别能贷多少？", "answerable": true, "gold_docs": ["G08-成都住房公积金管理中心关于优化住房公积金贷款政策"], "must_contain": ["20%", "96万元", "144万元"], "category": "公积金贷款", "note": "额度上浮与上限"}
+{"id": "D27", "split": "dev", "question": "父母得了重大疾病，能不能全额提取我的公积金？要在多久内申请？", "answerable": true, "gold_docs": ["G09-成都住房公积金管理中心关于进一步优化重大疾病提取"], "must_contain": ["全额提取", "一年内", "父母"], "category": "公积金提取", "note": "口语改写，代际提取"}
+{"id": "D28", "split": "dev", "question": "天府英才卡A卡持有人在成都买房，公积金贷款额度能提高到多少倍？", "answerable": true, "gold_docs": ["G11-成都住房公积金管理委员会关于进一步优化住房公积金"], "must_contain": ["4倍"], "category": "公积金贷款", "note": "人才安居支持"}
+{"id": "D29", "split": "dev", "question": "商转公贷款审批通过后，原商业贷款余额和公积金贷款金额的差额怎么处理？", "answerable": true, "gold_docs": ["G10-成都住房公积金管理委员会关于印发成都商业性个人住"], "must_contain": ["自行结清", "组合贷款"], "category": "公积金贷款", "note": "纯商转公与组合贷款"}
+{"id": "D30", "split": "dev", "question": "2025年成都成年居民参加城乡居民医保，个人缴费有几档，各是多少钱？", "answerable": true, "gold_docs": ["S17-成都市医疗保障局等4部门关于做好成都市2025年"], "must_contain": ["400", "520"], "category": "居民医保", "note": "两档个人缴费，PDF 数字校验取裸数字"}
+{"id": "D31", "split": "dev", "question": "成都重度残疾人护理补贴，三级和四级智力、精神残疾人每月分别多少钱？", "answerable": true, "gold_docs": ["S28-成都市民政局等3部门关于印发关于进一步完善成都市"], "must_contain": ["60元", "50元"], "category": "残疾人补贴", "note": "分等级标准"}
+{"id": "D32", "split": "dev", "question": "成都建设领域农民工工资专用账户，建设单位每月最晚几号要拨付当月人工费？开工首月多久内拨付？", "answerable": true, "gold_docs": ["S30-成都市住房和城乡建设局关于进一步规范成都市建设领"], "must_contain": ["每月5日", "15个自然日"], "category": "农民工工资", "note": "两个时限"}
+{"id": "D33", "split": "dev", "question": "在成都申请技能提升补贴，审核通过后多久能到账？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-未收录", "note": "技能提升补贴经办时限未入库"}
+{"id": "T21", "split": "test", "question": "成都市2025年企业工资指导线的上线和下线分别是多少？", "answerable": true, "gold_docs": ["S20-成都市人力资源和社会保障局等4部门关于发布成都市"], "must_contain": ["7.5%", "2%"], "category": "工资指导线", "note": "上线与下线"}
+{"id": "T22", "split": "test", "question": "长护险居家护理人员用基础待遇购买专业护理服务，有没有次数和时长的限制？", "answerable": true, "gold_docs": ["S07-成都市医疗保障局关于长护险居家基础待遇购买专业护"], "must_contain": ["不受间隔时间限制", "1"], "category": "长期护理保险", "note": "原文断行带空格，核心校验用短语"}
+{"id": "T23", "split": "test", "question": "成都DRG点数法付费，年度基金支出总额预算里要预留多少调剂金？", "answerable": true, "gold_docs": ["S11-成都市医疗保障局关于进一步深化基本医疗保险按疾病"], "must_contain": ["5%调剂金"], "category": "医保支付方式", "note": "预算调剂金比例"}
+{"id": "T24", "split": "test", "question": "DRG付费中歧义组和空白组病例月度预结按什么比例结算？特例单议病例数量上限是多少？", "answerable": true, "gold_docs": ["S11-成都市医疗保障局关于进一步深化基本医疗保险按疾病"], "must_contain": ["70%", "5%"], "category": "医保支付方式", "note": "两个比例"}
+{"id": "T25", "split": "test", "question": "成渝两地职工基本医疗保险缴费年限互认的办法，有效期延长到什么时候？", "answerable": true, "gold_docs": ["S23-重庆市医疗保障局成都市医疗保障局关于延长成渝两地"], "must_contain": ["2028年3月1日"], "category": "医保互认", "note": "跨城政策期限"}
+{"id": "T26", "split": "test", "question": "成都养老机构预收费管理细则对机构床位数有什么门槛？预收费用包括哪几类？", "answerable": true, "gold_docs": ["S26-成都市民政局等6部门关于印发成都市养老机构预收费"], "must_contain": ["10张", "押金", "会员费"], "category": "养老服务", "note": "适用范围与费用分类"}
+{"id": "T27", "split": "test", "question": "成都重度残疾人护理补贴的发放对象扩大到了哪些残疾人？", "answerable": true, "gold_docs": ["S28-成都市民政局等3部门关于印发关于进一步完善成都市"], "must_contain": ["三、四级", "智力", "精神"], "category": "残疾人补贴", "note": "扩围对象"}
+{"id": "T28", "split": "test", "question": "在成都申请积分入户，哪些区域不纳入积分入户资格？", "answerable": true, "gold_docs": ["R09-成都市人民政府办公厅关于印发成都市居住证积分管理"], "must_contain": ["成都东部新区", "简阳市"], "category": "落户积分", "note": "否定式条件，易与适用区域混淆"}
+{"id": "T29", "split": "test", "question": "2025年成都城乡居民大病医疗互助补充保险，成年居民和学生儿童个人分别缴多少？", "answerable": true, "gold_docs": ["S17-成都市医疗保障局等4部门关于做好成都市2025年"], "must_contain": ["433", "40"], "category": "居民医保", "note": "两类人群金额，裸数字校验"}
+{"id": "T30", "split": "test", "question": "成都大学生门诊医疗费管理办法的有效期延长到了什么时候？", "answerable": true, "gold_docs": ["S12-成都市医疗保障局关于延长成都市大学生门诊医疗费管"], "must_contain": ["2030年9月1日"], "category": "大学生医保", "note": "有效期延长，单事实"}
+{"id": "T31", "split": "test", "question": "成都工伤职工停工留薪期分类目录按什么标准编排，共列了多少条伤害部位？", "answerable": true, "gold_docs": ["S19-成都市劳动和社会保障局关于印发成都市工伤职工停工"], "must_contain": ["ICD-10", "468"], "category": "工伤保险", "note": "分类标准与条目数"}
+{"id": "T32", "split": "test", "question": "持天府英才卡A卡买绿建一星级新房，公积金贷款的两项额度上浮政策能叠加享受吗？", "answerable": true, "gold_docs": ["G08-成都住房公积金管理中心关于优化住房公积金贷款政策", "G11-成都住房公积金管理委员会关于进一步优化住房公积金"], "must_contain": ["叠加"], "category": "公积金贷款", "note": "跨文档多跳，否定结论"}
+{"id": "T33", "split": "test", "question": "成都住房公积金管理中心周末上班吗？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-未收录", "note": "服务时间未入库"}
+{"id": "D34", "split": "dev", "question": "在成都用公积金贷款买房，名下已经有一套住房算第几套？名下有两套及以上还能贷吗？", "answerable": true, "gold_docs": ["G14-调整住房公积金贷款相关规定"], "must_contain": ["第二套", "不予"], "category": "公积金贷款", "note": "住房套数认定，条件分支"}
+{"id": "D35", "split": "dev", "question": "公积金组合贷款办理按月提取还贷，公积金贷款部分和商业贷款部分分别怎么扣？", "answerable": true, "gold_docs": ["G15-按月提取公积金偿还贷款本息解读"], "must_contain": ["直冲本息", "定额提取"], "category": "公积金提取", "note": "两种实现方式的适用范围"}
+{"id": "D36", "split": "dev", "question": "开发商不在公积金中心合作名单里，要按什么比例交公积金贷款保证金？", "answerable": true, "gold_docs": ["G16-住房公积金贷款合作项目实施细则"], "must_contain": ["5%"], "category": "公积金贷款", "note": "名单外开发企业保证金比例"}
+{"id": "D37", "split": "dev", "question": "提取公积金按月直付房租，要求连续足额缴存多久？每月最多能提多少？", "answerable": true, "gold_docs": ["G17-提取公积金按月直付房租通知"], "must_contain": ["3个月", "应付租金"], "category": "公积金提取", "note": "条件与额度组合"}
+{"id": "D38", "split": "dev", "question": "成都职工医保门诊共济改革后，在职职工和退休人员的个人账户分别按什么标准计入？", "answerable": true, "gold_docs": ["S36-职工医保门诊共济保障机制实施细则"], "must_contain": ["2%", "2.8%"], "category": "门诊共济", "note": "在职 2% 与退休 2.8% 双标准"}
+{"id": "D39", "split": "dev", "question": "四川 2026 年城乡居民基础养老金最低标准提高到多少？80 周岁以上老人呢？", "answerable": true, "gold_docs": ["S43-2026基础养老金最低标准通知"], "must_contain": ["223", "233"], "category": "居民养老", "note": "省级标准与高龄加发"}
+{"id": "D40", "split": "dev", "question": "成都人才公寓摇号的中签率大概是多少？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-未收录", "note": "人才公寓配建与销售规则有收录，但摇号中签率不在语料"}
+{"id": "T34", "split": "test", "question": "新修订的《住房公积金管理条例》从什么时候开始施行？灵活就业人员能不能自己缴存公积金？", "answerable": true, "gold_docs": ["G18-住房公积金管理条例2026年修订"], "must_contain": ["2026年9月20日", "自愿缴存"], "category": "公积金缴存", "note": "国家条例修订，施行日期与灵活就业条款"}
+{"id": "T35", "split": "test", "question": "被认定骗提套取公积金后，对调查结果有异议要在多久内提出？公积金中心多久内核查完？", "answerable": true, "gold_docs": ["G19-住房公积金骗提套取行为处理办法"], "must_contain": ["10个工作日", "15个工作日"], "category": "公积金提取", "note": "异议申请与核查时限"}
+{"id": "T36", "split": "test", "question": "成都拍卖土地配建人才公寓，90 平方米以下套型占比和配建面积比例有什么要求？", "answerable": true, "gold_docs": ["R20-拍卖土地配建人才公寓管理暂行办法"], "must_contain": ["20%", "90平方米"], "category": "人才安居", "note": "双重 20% 比例要求"}
+{"id": "T37", "split": "test", "question": "四川 2026 年失业保险稳岗返还，大型企业和中小微企业分别按什么比例返还？", "answerable": true, "gold_docs": ["S44-失业保险稳岗扩岗政策通知"], "must_contain": ["20%", "40%"], "category": "失业保险", "note": "企业划型对应不同返还比例"}
+{"id": "T38", "split": "test", "question": "成都城镇部分计划生育家庭奖励扶助，男女分别要到多大年龄才能申报？", "answerable": true, "gold_docs": ["S33-计划生育家庭奖励扶助政策规定"], "must_contain": ["60", "58"], "category": "计划生育", "note": "男 60 女 58 的年龄条件"}
+{"id": "T39", "split": "test", "question": "四川产前检查费的定额保障标准，职工和居民分别是多少？", "answerable": true, "gold_docs": ["S57-完善生育支持政策加强制度保障"], "must_contain": ["1500", "1000"], "category": "生育保险", "note": "职工 1500 元、居民 1000 元"}
+{"id": "T40", "split": "test", "question": "重庆市住房公积金租房提取的额度上限是多少？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-域外", "note": "语料只有成渝互认与重庆医保协同，无重庆公积金租房额度"}

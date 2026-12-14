@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.git/
+logs/
+data/
+eval/results/
+project-a-rag-plan.html
+models/

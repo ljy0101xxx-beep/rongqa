@@ -1,0 +1,5 @@
+# 可选依赖：仅当 EMBED_BACKEND=bge 或 RERANK_BACKEND=bge 时需要
+# 安装：pip install -r requirements-ml.txt（CPU 轮子约 2.5 GB，另需下载约 4.3 GB 权重）
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.15
+sentence-transformers>=6.3

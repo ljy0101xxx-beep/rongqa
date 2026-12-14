@@ -1,0 +1,40 @@
+{"id": "D01", "split": "dev", "question": "本科毕业生落户需要什么条件？", "answerable": true, "gold_docs": ["01-人才落户通知"], "must_contain": ["全日制本科", "45周岁"], "category": "人才落户", "note": "单条政策事实"}
+{"id": "D02", "split": "dev", "question": "大专学历落户要交多久社保？", "answerable": true, "gold_docs": ["01-人才落户通知"], "must_contain": ["全日制大专学历", "满6个月"], "category": "人才落户", "note": "多个要素组合"}
+{"id": "D03", "split": "dev", "question": "高层次人才的配偶和子女可以随迁吗？", "answerable": true, "gold_docs": ["01-人才落户通知"], "must_contain": ["配偶", "随迁"], "category": "人才落户", "note": "是非型"}
+{"id": "D04", "split": "dev", "question": "办理人才落户需要提交哪些材料？", "answerable": true, "gold_docs": ["01-人才落户通知"], "must_contain": ["居民身份证", "学历证书", "落户地址证明"], "category": "人才落户", "note": "清单型，需要完整列举"}
+{"id": "D05", "split": "dev", "question": "人才落户材料齐全多久能办结？", "answerable": true, "gold_docs": ["01-人才落户通知"], "must_contain": ["5个工作日"], "category": "人才落户", "note": "时限型"}
+{"id": "D06", "split": "dev", "question": "灵活就业人员自己缴社保要带什么材料？", "answerable": true, "gold_docs": ["02-灵活就业社保指南"], "must_contain": ["身份证", "银行卡"], "category": "灵活就业社保", "note": "口语化问法"}
+{"id": "D07", "split": "dev", "question": "灵活就业人员养老保险缴费比例是多少？", "answerable": true, "gold_docs": ["02-灵活就业社保指南"], "must_contain": ["20%"], "category": "灵活就业社保", "note": "表格内事实"}
+{"id": "D08", "split": "dev", "question": "灵活就业社保可以在手机上办理吗？", "answerable": true, "gold_docs": ["02-灵活就业社保指南"], "must_contain": ["天府市民云"], "category": "灵活就业社保", "note": "渠道型"}
+{"id": "D09", "split": "dev", "question": "公积金租房提取一年最多能提多少钱？", "answerable": true, "gold_docs": ["03-公积金提取问答"], "must_contain": ["18000元"], "category": "公积金提取", "note": "数额型，曾经被 L2 误拒"}
+{"id": "D10", "split": "dev", "question": "离职后公积金可以全部取出来吗？", "answerable": true, "gold_docs": ["03-公积金提取问答"], "must_contain": ["封存", "销户提取"], "category": "公积金提取", "note": "条件型"}
+{"id": "D11", "split": "dev", "question": "住房公积金租房提取需要什么材料？", "answerable": true, "gold_docs": ["03-公积金提取问答"], "must_contain": ["租赁合同", "身份证"], "category": "公积金提取", "note": "清单型"}
+{"id": "D12", "split": "dev", "question": "社保卡丢了怎么办？", "answerable": true, "gold_docs": ["04-社保卡指南"], "must_contain": ["挂失", "补换"], "category": "社保卡", "note": "短问句"}
+{"id": "D13", "split": "dev", "question": "社保卡在银行网点办理要多久？", "answerable": true, "gold_docs": ["04-社保卡指南"], "must_contain": ["15个工作日"], "category": "社保卡", "note": "时限型"}
+{"id": "D14", "split": "dev", "question": "本科毕业租房补贴一年多少钱？", "answerable": true, "gold_docs": ["05-青年人才租房补贴办法"], "must_contain": ["6000元"], "category": "租房补贴", "note": "跨文档易混（人才落户 vs 租房补贴）"}
+{"id": "D15", "split": "dev", "question": "租房补贴可以领几年？", "answerable": true, "gold_docs": ["05-青年人才租房补贴办法"], "must_contain": ["最长不超过3年"], "category": "租房补贴", "note": "期限型"}
+{"id": "D16", "split": "dev", "question": "申请租房补贴要准备什么材料？", "answerable": true, "gold_docs": ["05-青年人才租房补贴办法"], "must_contain": ["租赁合同", "社会保险参保缴费记录"], "category": "租房补贴", "note": "清单型"}
+{"id": "D17", "split": "dev", "question": "成都明年落户政策会进一步放宽吗？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-预测", "note": "政策预测，语料中不存在"}
+{"id": "D18", "split": "dev", "question": "重庆的公积金贷款额度是多少？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-域外", "note": "跨城市，语料只有成都"}
+{"id": "D19", "split": "dev", "question": "我的社保卡号是多少？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-个人信息", "note": "需要账户数据，政策库不覆盖"}
+{"id": "D20", "split": "dev", "question": "成都地铁18号线首班车几点发车？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-无关领域", "note": "交通出行，与政策库无关"}
+{"id": "T01", "split": "test", "question": "技师落户的年龄上限是多少？", "answerable": true, "gold_docs": ["01-人才落户通知"], "must_contain": ["技师不超过45周岁"], "category": "人才落户", "note": "技能人才分支"}
+{"id": "T02", "split": "test", "question": "应届毕业生落户需要社保记录吗？", "answerable": true, "gold_docs": ["01-人才落户通知"], "must_contain": ["应届毕业生", "不受社保缴纳限制"], "category": "人才落户", "note": "否定事实"}
+{"id": "T03", "split": "test", "question": "人才落户可以落到人才集体户吗？", "answerable": true, "gold_docs": ["01-人才落户通知"], "must_contain": ["人才集体户"], "category": "人才落户", "note": "材料细节"}
+{"id": "T04", "split": "test", "question": "灵活就业人员包括哪些人？", "answerable": true, "gold_docs": ["02-灵活就业社保指南"], "must_contain": ["个体工商户", "非全日制"], "category": "灵活就业社保", "note": "定义型"}
+{"id": "T05", "split": "test", "question": "灵活就业人员医疗保险缴费比例是多少？", "answerable": true, "gold_docs": ["02-灵活就业社保指南"], "must_contain": ["9%"], "category": "灵活就业社保", "note": "与 D07 同类但险种不同，考察区分"}
+{"id": "T06", "split": "test", "question": "灵活就业社保中断了可以补缴吗？", "answerable": true, "gold_docs": ["02-灵活就业社保指南"], "must_contain": ["不得以事后补缴"], "category": "灵活就业社保", "note": "否定事实"}
+{"id": "T07", "split": "test", "question": "公积金购房提取的金额上限是多少？", "answerable": true, "gold_docs": ["03-公积金提取问答"], "must_contain": ["房屋总价款"], "category": "公积金提取", "note": "条件型额度"}
+{"id": "T08", "split": "test", "question": "商业贷款可以提取公积金还贷吗？", "answerable": true, "gold_docs": ["03-公积金提取问答"], "must_contain": ["商业贷款"], "category": "公积金提取", "note": "是非型"}
+{"id": "T09", "split": "test", "question": "公积金提取多久到账？", "answerable": true, "gold_docs": ["03-公积金提取问答"], "must_contain": ["3个工作日"], "category": "公积金提取", "note": "时限型"}
+{"id": "T10", "split": "test", "question": "首次申领社保卡要交工本费吗？", "answerable": true, "gold_docs": ["04-社保卡指南"], "must_contain": ["免收工本费"], "category": "社保卡", "note": "否定事实"}
+{"id": "T11", "split": "test", "question": "社保卡可以在哪些渠道申领？", "answerable": true, "gold_docs": ["04-社保卡指南"], "must_contain": ["合作银行网点", "天府市民云"], "category": "社保卡", "note": "清单型"}
+{"id": "T12", "split": "test", "question": "电子社保卡的密码和实体卡一样吗？", "answerable": true, "gold_docs": ["04-社保卡指南"], "must_contain": ["独立的密码"], "category": "社保卡", "note": "是非型"}
+{"id": "T13", "split": "test", "question": "博士研究生租房补贴标准是多少？", "answerable": true, "gold_docs": ["05-青年人才租房补贴办法"], "must_contain": ["14400元"], "category": "租房补贴", "note": "表格内事实"}
+{"id": "T14", "split": "test", "question": "租房补贴是怎么发放的？", "answerable": true, "gold_docs": ["05-青年人才租房补贴办法"], "must_contain": ["按年度"], "category": "租房补贴", "note": "流程型"}
+{"id": "T15", "split": "test", "question": "门诊慢特病报销比例是多少？", "answerable": true, "gold_docs": ["06-医保门诊共济细则"], "must_contain": ["慢特病", "70%"], "category": "医保报销", "note": "与普通门诊 50%/60%/70% 易混"}
+{"id": "T16", "split": "test", "question": "异地就医备案可以线上办理吗？", "answerable": true, "gold_docs": ["06-医保门诊共济细则"], "must_contain": ["国家医保服务平台"], "category": "医保报销", "note": "渠道型"}
+{"id": "T17", "split": "test", "question": "成都什么时候开始征收房产税？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-未收录", "note": "语料无房产税"}
+{"id": "T18", "split": "test", "question": "生育津贴的计算公式是什么？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-未收录", "note": "语料无生育保险"}
+{"id": "T19", "split": "test", "question": "现在公积金贷款利率是多少？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-邻近主题", "note": "语料有公积金贷款提取，但无利率"}
+{"id": "T20", "split": "test", "question": "成都户口怎么迁到重庆？", "answerable": false, "gold_docs": [], "must_contain": [], "category": "无答案-域外", "note": "跨城市迁移"}
