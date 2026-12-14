@@ -266,6 +266,8 @@ def _html_title(html_text: str) -> str:
 
 def parse_html(raw: bytes) -> ParsedDoc:
     html_text = decode_bytes(raw)
+    # 部分政府公报在正文前提前输出 </html>，lxml 可能在那里截断；统一末尾闭合。
+    html_text = re.sub(r"</html\s*>", "", html_text, flags=re.I).rstrip() + "\n</html>"
     extracted = None
     try:
         extracted = trafilatura.extract(
