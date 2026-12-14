@@ -26,6 +26,9 @@ def normalize_text(text: str) -> str:
     text = "".join(folded)
     text = text.replace("\u00a0", " ").replace("\u3000", " ")
     text = re.sub(r"[ \t]+", " ", text)
+    # PDF 抽取可能把同一日期拆成“2030 年9 月1 日”；只粘连数字与日期单位。
+    text = re.sub(r"(?<=\d)[ \t]+(?=[\d年月日])", "", text)
+    text = re.sub(r"(?<=[年月日])[ \t]+(?=\d)", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 

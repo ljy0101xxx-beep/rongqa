@@ -1,19 +1,22 @@
 {
   "reviewed_at": "2026-12-15",
   "reviewer": "Kimi-K3.1-Pro 逐题阅读问题、答案与引用依据；非政策业务专家终审",
-  "source_csv": "eval\\results\\official100-generated-20261214.csv",
+  "source_csv": "eval\\results\\official100-generated-clean-20261215.csv",
   "scope": "67 道已作答的有答案题；不含 12 道无答案题与 T38 证据缺口拒答",
-  "method": "逐题阅读问题与答案，核对政策条件、对象、数值、日期、比例和否定结论；引用级数字由 answer_audit_report.json 在同一语料索引上重放核验，疑点回看检索片段",
+  "method": "逐题阅读问题与答案，核对政策条件、对象、数值、日期、比例和否定结论；引用级数字由 answer_audit_report.json 在同一语料索引上重放核验。日期清洗后的新结果中，36 道变化答案全部重新复核，31 道未变化答案沿用上一轮复核",
   "summary": {
     "reviewed": 67,
     "fact_pass": 67,
     "fact_errors": 0,
-    "citation_warnings": 2,
+    "changed_answers_reviewed": 36,
+    "unchanged_answers_carried_forward": 31,
+    "citation_warnings": 3,
     "citation_warning_questions": [
-      "D22",
+      "D21",
+      "D31",
       "D39"
     ],
-    "conclusion": "67 道答案未发现数值、对象、条件或结论错误；D22/D39 为引用完整性提醒，不影响事实正确性"
+    "conclusion": "67 道答案未发现数值、对象、条件或结论错误；D21/D31/D39 为引用完整性提醒，不影响事实正确性"
   },
   "answers": [
     {
@@ -217,7 +220,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "note": "答案使用“根据片段[1]”的表述略显生硬；事实与引用无误。"
+      "note": ""
     },
     {
       "id": "T14",
@@ -244,15 +247,15 @@
       "id": "D21",
       "split": "dev",
       "fact_status": "pass",
-      "citation_status": "pass",
-      "note": ""
+      "citation_status": "warning",
+      "note": "“租金补贴最长累计不超过36个月”的摘要句未单独标引用，随后条件句已有 [1]；事实无误。"
     },
     {
       "id": "D22",
       "split": "dev",
       "fact_status": "pass",
-      "citation_status": "warning",
-      "note": "首句“连续缴纳3年”是后文条件句的摘要，数字有依据但该首句未单独标引用；事实无误。"
+      "citation_status": "pass",
+      "note": ""
     },
     {
       "id": "D23",
@@ -314,8 +317,8 @@
       "id": "D31",
       "split": "dev",
       "fact_status": "pass",
-      "citation_status": "pass",
-      "note": ""
+      "citation_status": "warning",
+      "note": "三级残疾人每月60元的短句未单独标引用，同句后半与后续段落已有 [2][3]；事实无误。"
     },
     {
       "id": "D32",
