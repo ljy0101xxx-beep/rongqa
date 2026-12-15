@@ -53,7 +53,8 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_base_url: str = "https://api.deepseek.com/v1"
     llm_model: str = "deepseek-chat"
-    llm_temperature: float = 0.2
+    # temperature 默认 0：dev 重复生成中 0.2 出现过误拒（D36），0 连续 3 次稳定，见 README「L2 拒答稳定性」
+    llm_temperature: float = 0.0
     llm_max_tokens: int = 800
 
     max_upload_mb: int = 20

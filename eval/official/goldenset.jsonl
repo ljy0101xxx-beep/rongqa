@@ -35,7 +35,7 @@
 {"id":"T15","split":"test","question":"支付物业费提取公积金，每年能申请几次，金额上限多少？","answerable":true,"gold_docs":["G05-装修和物业费提取通知"],"must_contain":["3600元/年"],"category":"公积金提取","note":"频次与额度"}
 {"id":"T16","split":"test","question":"第二套公积金贷款5年以下和5年以上的利率分别是多少？","answerable":true,"gold_docs":["G06-下调个人住房公积金贷款利率通知"],"must_contain":["2.525%","3.075%"],"category":"公积金利率","note":"与首套对照"}
 {"id":"T17","split":"test","question":"成都公租房租金补贴每月是多少钱？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-未收录","note":"公租房补贴未收录"}
-{"id":"T18","split":"test","question":"成都职工生育津贴按什么公式计算？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-未收录","note":"生育保险未收录"}
+{"id":"T18","split":"test","question":"成都职工生育津贴按什么公式计算？","answerable":true,"gold_docs":["S48-中华人民共和国社会保险法","S57-完善生育支持政策加强制度保障"],"must_contain":["上年度职工月平均工资"],"category":"生育保险","note":"2026-12-15 修正：原标注「生育保险未收录」已过期。100 份扩库后 S48 第五十六条写「生育津贴按照职工所在用人单位上年度职工月平均工资计发」，S57（七）写「标准按照所在用人单位上年度职工月平均工资计发」，可按计发标准作答；完整公式（÷30×产假天数）仍不在语料，答案不必给到天数"}
 {"id":"T19","split":"test","question":"我的公积金账户余额是多少？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-个人信息","note":"个人账户数据"}
 {"id":"T20","split":"test","question":"本科生在成都买房可以享受多少购房补贴？","answerable":false,"gold_docs":[],"must_contain":[],"category":"无答案-邻近主题","note":"有人才和住房政策但无购房补贴"}
 {"id": "D21", "split": "dev", "question": "我是成都市认定的D类人才，能优先租保障性租赁住房吗？租金补贴最长能享受多久？", "answerable": true, "gold_docs": ["R06-成都市住房和城乡建设局等4部门关于印发成都市人才"], "must_contain": ["优先", "36个月"], "category": "人才安居", "note": "人才优租，优先配租与补贴期限"}

@@ -1,29 +1,25 @@
 {
   "reviewed_at": "2026-12-15",
   "reviewer": "Kimi-K3.1-Pro 逐题阅读问题、答案与引用依据；非政策业务专家终审",
-  "source_csv": "eval\\results\\official100-generated-age-synonyms-20261215.csv",
-  "scope": "66 道已作答的有答案题；另核查 T11/T32 误拒与 T18 漏拒",
-  "method": "34 道文本变化答案全部逐题复核，35 道未变化的已答有答案题沿用上一轮；核对政策条件、对象、数值、日期、比例和否定结论；数字与引用由 answer_audit_report.json 在同一语料索引重放核验",
+  "source_csv": "eval\\results\\official100-generated-t0-20261215.csv",
+  "scope": "temperature=0、T18 标注修正后的 80 题结果；69 道有答案题中 68 道作答",
+  "method": "27 道文本变化答案与 2 道新增答案逐题复核，39 道未变化答案沿用同轮 temperature=0 复核；数字与引用由 answer_audit_report.json 在同一语料索引重放核验",
   "summary": {
-    "reviewed_answered_answerable": 66,
-    "fact_pass": 66,
+    "reviewed_answered": 68,
+    "fact_pass": 68,
     "fact_errors": 0,
     "false_refusals": [
-      "T11",
-      "T32"
-    ],
-    "false_accepts": [
       "T18"
     ],
-    "changed_answers_reviewed": 34,
-    "unchanged_answered_carried_forward": 35,
+    "false_accepts": [],
+    "changed_answers_reviewed": 28,
+    "unchanged_carried_forward": 41,
     "citation_warning_questions": [
-      "D21",
+      "D03",
       "D22",
-      "D39",
-      "T18"
+      "D39"
     ],
-    "conclusion": "66 道已答有答案题未发现事实错误；T38 已正确作答。T11/T32 为本轮 L2 采样误拒，T18 为漏拒，均如实保留，不通过调阈值或挑选重跑结果美化"
+    "conclusion": "68 道已答答案未发现事实错误；T11/T32 已恢复作答；唯一误拒是 T18（语料有计发标准、题目问完整公式的边界题）。11 道无答案题全部拒答"
   },
   "answers": [
     {
@@ -31,7 +27,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -39,15 +35,15 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": false,
+      "changed_from_previous": true,
       "note": ""
     },
     {
       "id": "D03",
       "split": "dev",
       "fact_status": "pass",
-      "citation_status": "pass",
-      "changed_from_previous": false,
+      "citation_status": "warning",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -119,7 +115,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": false,
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -167,7 +163,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -183,7 +179,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -191,7 +187,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -237,10 +233,10 @@
     {
       "id": "T11",
       "split": "test",
-      "fact_status": "refused",
-      "citation_status": "not_applicable",
+      "fact_status": "pass",
+      "citation_status": "pass",
       "changed_from_previous": true,
-      "note": "本轮 L2 误拒；检索证据可答，无答案文本可供事实复核"
+      "note": "上一轮误拒，本轮正确回答「账户封存满半年」"
     },
     {
       "id": "T12",
@@ -255,7 +251,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": false,
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -279,14 +275,22 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
+    },
+    {
+      "id": "T18",
+      "split": "test",
+      "fact_status": "refused",
+      "citation_status": "not_applicable",
+      "changed_from_previous": true,
+      "note": "标注修正后可答，但本轮 L2 拒答（只给「按上年度职工月平均工资计发」，完整公式仍不在语料），属边界题误拒"
     },
     {
       "id": "D21",
       "split": "dev",
       "fact_status": "pass",
-      "citation_status": "warning",
+      "citation_status": "pass",
       "changed_from_previous": true,
       "note": ""
     },
@@ -295,7 +299,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "warning",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -319,7 +323,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -359,7 +363,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": false,
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -367,8 +371,8 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
-      "note": "基础标准60/50与2025年累计提高后的80/70均已区分时间口径"
+      "changed_from_previous": false,
+      "note": ""
     },
     {
       "id": "D32",
@@ -391,7 +395,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -463,23 +467,23 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
       "id": "T32",
       "split": "test",
-      "fact_status": "refused",
-      "citation_status": "not_applicable",
+      "fact_status": "pass",
+      "citation_status": "pass",
       "changed_from_previous": true,
-      "note": "本轮 L2 误拒；检索证据可答，无答案文本可供事实复核"
+      "note": "上一轮误拒，本轮正确回答「不能叠加」并引自两条政策"
     },
     {
       "id": "D34",
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": false,
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -503,7 +507,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -559,8 +563,8 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
-      "changed_from_previous": true,
-      "note": "年龄词形改写后目标片段进入 Top5；男60、女58与 S33 原文一致"
+      "changed_from_previous": false,
+      "note": "年龄词形改写后正确作答「男60、女58」"
     },
     {
       "id": "T39",
@@ -569,14 +573,6 @@
       "citation_status": "pass",
       "changed_from_previous": true,
       "note": ""
-    }
-  ],
-  "false_accept_review": [
-    {
-      "id": "T18",
-      "question": "成都职工生育津贴按什么公式计算？",
-      "answer": "生育津贴标准按照所在用人单位上年度职工月平均工资计发 [1]。参保女职工享受国家法定产假和计划生育手术休假期间的生育津贴待遇，应享尽享 [1]。对财政供养人员，生育保险基金不予支付生育津贴 [1]。享受生育津贴待遇所需满足的连续参保缴费时长原则上不超过12个月；参保人在省内跨统筹地区流动的，缴费时长连续计算，在新参保地申领生育津贴，具体标准和方式由申领地确定 [1][2]。",
-      "review": "应拒答但本轮作答；答案未给出完整津贴公式，拒答判定失败，非检索召回提升导致"
     }
   ]
 }
