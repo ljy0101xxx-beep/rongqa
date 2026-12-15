@@ -1,5 +1,6 @@
 """检索编排：两路召回 → RRF 融合 → 轻量重排 → Top-K，支持 A/B/C 三模式。"""
 
+import threading
 import time
 from dataclasses import dataclass, field
 
@@ -33,14 +34,24 @@ class RetrievalService:
         self._bm25 = BM25Index()
         self._reranker = build_reranker(settings)
         self._built_revision = -1
+        self._build_lock = threading.Lock()
 
     def _ensure_index(self) -> None:
+        """按 revision 惰性重建；重建在新对象上完成后再原子替换，避免并发读到半成品索引。"""
         if self._built_revision == self._store.revision:
             return
-        chunks = self._store.chunks
-        self._dense.build(chunks)
-        self._bm25.build(chunks)
-        self._built_revision = self._store.revision
+        with self._build_lock:
+            if self._built_revision == self._store.revision:
+                return
+            revision = self._store.revision
+            chunks = list(self._store.chunks)
+            dense = build_dense(self._settings)
+            dense.build(chunks)
+            bm25 = BM25Index()
+            bm25.build(chunks)
+            self._dense = dense
+            self._bm25 = bm25
+            self._built_revision = revision
 
     @property
     def dense_name(self) -> str:
@@ -55,10 +66,13 @@ class RetrievalService:
     ) -> tuple[list[Hit], dict[str, int]]:
         started = time.perf_counter()
         self._ensure_index()
+        # 取一次快照：重建只替换引用，读到的是同一个完整版本
+        dense_index = self._dense
+        bm25_index = self._bm25
         chunks_by_id = {chunk["chunk_id"]: chunk for chunk in self._store.chunks}
 
-        dense_hits = self._dense.search(question, self._settings.dense_top_k)
-        bm25_hits = self._bm25.search(question, self._settings.bm25_top_k)
+        dense_hits = dense_index.search(question, self._settings.dense_top_k)
+        bm25_hits = bm25_index.search(question, self._settings.bm25_top_k)
         dense_scores = dict(dense_hits)
         bm25_scores = dict(bm25_hits)
         retrieve_ms = int((time.perf_counter() - started) * 1000)

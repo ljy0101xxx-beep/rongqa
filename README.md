@@ -29,7 +29,7 @@ pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
-覆盖 21 个用例（约 2 s）：`/health` 规模与组件名；上传成功、正文 hash 重复 409、不支持格式 415、空文件 400、批量逐文件回执；`vector` / `hybrid` / `hybrid_rerank` 三模式都能返回引用且 `[n]` 合法；无关问题拒答且 citations 为空；非法 mode 返回 422；SSE 正常路径事件顺序为 token → citations → done、拒答路径为 refusal → done；以及四条历史问题回归——PDF 日期断行归一、全角百分号折叠、公报 `</html>` 提前闭合、文号与生效日期识别。
+覆盖 22 个用例（约 11 s，含并发回归）：`/health` 规模与组件名；上传成功、正文 hash 重复 409、不支持格式 415、空文件 400、批量逐文件回执；`vector` / `hybrid` / `hybrid_rerank` 三模式都能返回引用且 `[n]` 合法；无关问题拒答且 citations 为空；非法 mode 返回 422；SSE 正常路径事件顺序为 token → citations → done、拒答路径为 refusal → done；并发检索与索引重建同时发生时不读到半成品索引；以及四条历史问题回归——PDF 日期断行归一、全角百分号折叠、公报 `</html>` 提前闭合、文号与生效日期识别。
 
 ## 接口
 
@@ -172,6 +172,8 @@ docker compose up --build     # API 监听 8000，data/ 与 logs/ 挂到宿主�
 │   ├── fetch_policies.py    # 公开政策下载、正文验证与采集报告
 │   ├── ingest_official.py   # 单文件接口入库，保留完整元数据
 │   ├── run_eval.py          # 语料入库 → 逐题三模式 → 指标 CSV
+│   ├── bench_retrieval.py   # 检索层压测：分块规模扩展、语义后端
+│   ├── bench_api.py         # HTTP 并发压测：临时索引 + 禁用 LLM，不碰生产数据
 │   ├── summarize.py         # A/B/C 汇总 + τ 网格标定
 │   └── results/             # 评测输出（git 忽略）
 ├── tests/
@@ -262,6 +264,45 @@ docker compose up --build     # API 监听 8000，data/ 与 logs/ 挂到宿主�
 - CE 也不能替代 L2：D17（2027 年租房额度预测，库里没有答案）Top1 CE 分高达 0.98，比词法口径更「自信地错」。拒答仍要靠 L2 模型判定。
 - 成本记录（本机 CPU）：`torch 2.15.0+cpu` 2 分 06 秒、`sentence-transformers 6.3.0`（含 transformers 5.27.1）2 分 12 秒；bge-m3 / bge-reranker-v2-m3 权重各 2.17 GB，经 `HF_ENDPOINT=https://hf-mirror.com` 下载 111 s / 59 s，共 4.27 GB 落在 `models/`（不入库）；模型加载 14.8 s / 8.6 s。
 - **`QUERY_SYNONYMS` 不能删**：清空映射后，hash 与 bge dense 两种配置都会退化——D01 的 `hybrid` MRR 0.5→0.25（bge dense 下 MRR 仍 1.0，但覆盖率跌破 0.35 直接变误拒）、`hybrid_rerank` 的整体 Recall@5 1.0→0.982（D01 单题 1.0→0.0）、证据命中 98.2%→96.4%。原因是这张表同时被 BM25 召回、重排覆盖率、覆盖率代理三处使用，要移除得先换掉覆盖率口径，不是删两行字典能解决。
+
+**语义后端复测（2026-12-15，100 份 / 868 块 / 80 题）**：把 52 份时的 bge A/B 在当前语料上重跑，`EMBED_BACKEND=bge`、重排仍用词法（原始 CSV：`eval/results/ab-bge-dense-100docs-20261215.csv`，对照 `eval/results/official100-abc-t0-20261215.csv`）：
+
+| 后端 | vector MRR@5 | hybrid MRR@5 | hybrid_rerank MRR@5 | hybrid_rerank 证据命中 | vector 证据命中 | hybrid_rerank 检索 p50 / p95 | 建索引 |
+|---|---|---|---|---|---|---|---|
+| hash（默认） | 0.940 | 0.954 | 0.950 | 100% | 98.6% | 34 / 48 ms | 1.4 s |
+| bge-m3 dense | 0.925 | 0.941 | **0.953** | 100% | 92.8% | 220 / 258 ms | 约 12 min（868 块，CPU） |
+
+- 语义召回在扩库后仍然不划算：`hybrid_rerank` 的 MRR 只从 0.950 到 0.953（约 0.2 题位移），`vector` / `hybrid` 反而更低，`vector` 的证据命中还从 98.6% 掉到 92.8%、误拒从 2 题增到 5 题。
+- 代价是单题延迟 6–7 倍，建索引 12 分钟；`vector` 行里出现的 675 s 单次耗时就是首个请求触发 bge 建索引被计入延迟，这也是「惰性重建 + 同步路径」不适合大索引的直接证据。
+- 结论不变：**默认保持 hash / lexical**，bge 作为可选后端保留；在上 GPU 或 ONNX int8 之前，语义后端没有上线理由。
+
+**检索压测与并发（2026-12-15）**：新增两个可复跑脚本，只压检索链路、不调用 LLM，索引与日志都在临时目录：
+
+```powershell
+.\.venv\Scripts\python.exe eval\bench_retrieval.py --scales 1,6,24          # 分块规模扩展
+.\.venv\Scripts\python.exe eval\bench_api.py --concurrency 20 --requests 200 # HTTP 并发
+```
+
+索引规模扩展（默认 hash dense + BM25 + 词法重排，`hybrid_rerank`，80 题取中位与 p95）：
+
+| 块数 | 冷启动建索引 | p50 | p95 | 进程 RSS 增量 |
+|---|---|---|---|---|
+| 868（当前语料） | 1.4 s | 34.0 ms | 48.3 ms | 32 MB |
+| 5,208（×6） | 8.4 s | 72.3 ms | 117.5 ms | 171 MB |
+| 20,832（×24） | 33.1 s | 212.2 ms | 291.9 ms | 706 MB |
+
+- 查询延迟近似随块数线性增长，因为两路召回都是在内存里全量扫描；**先崩的是索引重建**，2 万块冷启动 33 s，且重建期间服务不可用。
+- 当前 868 块下 p50 34 ms、内存增量 32 MB，这是「不上向量库也够用」的实证；扩到十万块级别必须换 pgvector / FAISS + 增量索引，而不是调参数。
+
+HTTP 并发（单 uvicorn 进程、同步端点、LLM 关闭，预热 10 次后计时）：
+
+| 并发 | 请求数 | 吞吐 | p50 | p95 | 失败 |
+|---|---|---|---|---|---|
+| 1 | 100 | 25.0 rps | 38.6 ms | 48.1 ms | 0 |
+| 20 | 200 | 25.4 rps | 802.4 ms | 923.4 ms | 0 |
+
+- 并发从 1 加到 20，吞吐仍是约 25 rps，延迟线性上涨：纯 Python 检索受 GIL 限制，无法用多线程并行。要提升吞吐得用多 worker（`uvicorn --workers N`）或把检索移到 numpy / 原生索引。
+- **压测直接暴露了一个真实 bug**：20 并发下全部 500，栈为 `app/index/bm25.py` 的 `IndexError: list index out of range`。原因是多个请求同时触发惰性重建，`_ids` 与 `_term_freqs` 被两个线程交错写入，读到长度不一致的半成品索引。修复在 `app/retrieve/service.py`：重建加锁、在新对象上构建完成后原子替换引用、`search` 先取一次快照；同时补了并发回归用例（6 线程检索 + 40 次并发入库，断言不抛异常）。修复后同样压测 0 失败。
 
 复跑命令：
 
@@ -526,7 +567,7 @@ PDF/HTML/TXT ──parse──► clean ──chunk(500/80 + 条款边界)──
                         answer + citations(char 偏移) → trace.jsonl
 ```
 
-**下一步优先级**：① T18 这类「语料只给计发标准、题目问完整公式」的边界题：先在 dev 补一道同类题（问计发标准）作为标定锚点，再决定是补提示词规则「语料给出计发标准即视为可答」还是补语料；不要在 test 单题上反复试温度或重跑；② 把 D03 / D22 / D39 的 12 处「数字有依据但句子未标引用」纳入生成回归观察，暂不改提示词；③ 采集链路可复现性：`cds.sczwfw.gov.cn` IPv6 优先解析会让 `httpx` 握手超时（`curl.exe` 正常），需给 `fetch_policies.py` 加 IPv4 优先解析；成都三个局官网 HTML 仍被瑞数 412，继续补人才/公积金方向只能靠浏览器渲染或官方公报 PDF；④ 把覆盖率代理换成「证据 + 模型」双闸门后复标 τ，bge-reranker 也解决不了「同主题无答案」误判；⑤ 若后续有 GPU 或 ONNX int8 环境，用现成开关复测 bge；⑥ 选择有账号的部署平台，补公网 demo、限流和访问控制。生产容器已于 2026-12-15 完成 100 份政策重建与端到端复测（105 篇 / 879 块）；年龄同义改写与 temperature=0 默认值尚未部署，需明确授权后重建容器生效。
+**下一步优先级**：① 吞吐：压测显示单进程约 25 rps、并发只换来线性延迟，下一步用 `uvicorn --workers N` 或把检索主体移到 numpy / 原生索引后复测，并把「索引重建期间服务不可用」改成后台重建 + 热切换；② T18 这类「语料只给计发标准、题目问完整公式」的边界题：先在 dev 补一道同类题（问计发标准）作为标定锚点，再决定是补提示词规则「语料给出计发标准即视为可答」还是补语料；不要在 test 单题上反复试温度或重跑；③ 把 D03 / D22 / D39 的 12 处「数字有依据但句子未标引用」纳入生成回归观察，暂不改提示词；④ 采集链路可复现性：`cds.sczwfw.gov.cn` IPv6 优先解析会让 `httpx` 握手超时（`curl.exe` 正常），需给 `fetch_policies.py` 加 IPv4 优先解析；成都三个局官网 HTML 仍被瑞数 412，继续补人才/公积金方向只能靠浏览器渲染或官方公报 PDF；⑤ 把覆盖率代理换成「证据 + 模型」双闸门后复标 τ，bge-reranker 也解决不了「同主题无答案」误判；⑥ 若后续有 GPU 或 ONNX int8 环境，用现成开关复测 bge；⑦ 选择有账号的部署平台，补公网 demo、限流和访问控制。生产容器已于 2026-12-15 完成 100 份政策重建与端到端复测（105 篇 / 879 块）；年龄同义改写、temperature=0 默认值与并发修复尚未部署，需明确授权后重建容器生效。
 
 ## 数据来源与合规
 
