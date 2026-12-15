@@ -20,6 +20,17 @@ uvicorn app.main:app --reload --port 8000
 - 文档：http://127.0.0.1:8000/docs
 - 健康检查：http://127.0.0.1:8000/health
 
+## 自动化测试
+
+评测 CSV 衡量效果，pytest 守住接口与解析的回归。测试用临时索引、强制禁用 LLM，不读 `.env` 里的 Key，也不写 `data/` 与 `logs/`：
+
+```powershell
+pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest tests -q
+```
+
+覆盖 21 个用例（约 2 s）：`/health` 规模与组件名；上传成功、正文 hash 重复 409、不支持格式 415、空文件 400、批量逐文件回执；`vector` / `hybrid` / `hybrid_rerank` 三模式都能返回引用且 `[n]` 合法；无关问题拒答且 citations 为空；非法 mode 返回 422；SSE 正常路径事件顺序为 token → citations → done、拒答路径为 refusal → done；以及四条历史问题回归——PDF 日期断行归一、全角百分号折叠、公报 `</html>` 提前闭合、文号与生效日期识别。
+
 ## 接口
 
 ### GET /health
@@ -163,7 +174,12 @@ docker compose up --build     # API 监听 8000，data/ 与 logs/ 挂到宿主�
 │   ├── run_eval.py          # 语料入库 → 逐题三模式 → 指标 CSV
 │   ├── summarize.py         # A/B/C 汇总 + τ 网格标定
 │   └── results/             # 评测输出（git 忽略）
+├── tests/
+│   ├── conftest.py          # 临时索引 + 强制禁用 LLM 的夹具，不碰 data/ 与 logs/
+│   ├── test_api.py          # 健康检查、上传/409/415/400、三模式、拒答、SSE 事件顺序
+│   └── test_units.py        # 清洗、HTML 提前闭合、L3 引用校验、文号/生效日期识别
 ├── requirements.txt
+├── requirements-dev.txt     # 可选：pytest，仅跑测试需要
 ├── requirements-ml.txt      # 可选：torch(cpu) + sentence-transformers，仅 bge 后端需要
 ├── Dockerfile
 ├── docker-compose.yml
@@ -483,10 +499,11 @@ curl.exe -X POST http://127.0.0.1:8765/query -H "Content-Type: application/json;
 | Embedding + pgvector + HNSW | ⚠️ 部分达成 | bge-m3 已实现为可选 dense 后端并实测；向量库仍是 JSON + 内存索引，无 ANN 与 SQL 过滤 |
 | 基础 TopK 检索 | ✅ 达成 | — |
 | 混合检索 + Rerank，三模式可切换 | ✅ 基本达成 | 模式、RRF 与 bge-reranker-v2-m3 都是真的，且已量化对比；默认仍用词法重排（CPU 下 15.6 s/题不可接受）；查询侧同义扩展实测不可移除 |
-| 带引用回答 | ✅ 基本达成 | 已接 DeepSeek 真实生成，引用字段齐全、前端可点开；80 题全量生成关键事实字面命中 67/68（98.5%）；67 道已答答案已逐题复核，引用越界/错位/无依据数字均为 0；仍建议政策业务专家终审 |
+| 带引用回答 | ✅ 基本达成 | 已接 DeepSeek 真实生成，引用字段齐全、前端可点开；80 题全量生成已答答案关键事实字面命中 68/68（100%）；68 道已答答案已逐题复核，引用越界/错位/无依据数字均为 0；仍建议政策业务专家终审 |
 | 三层拒答 | ✅ 基本达成 | L1/L2/L3 均已接入；L2 提示词已校准（修复 T32 跨片段误拒），temperature 默认 0 后 100 份/80 题全量生成下 11 道无答案题全部拒答、误拒 1 题（T18 计发标准边界题），拒答 F1=1.000 |
 | SSE 流式输出 | ✅ 达成 | 消费模型增量输出，实测首 token 754 ms；L3 在流末校验，失败时通过 `discard_tokens` 通知客户端清空 |
 | 评测脚本（GoldenSet → CSV） | ⚠️ 部分达成 | 已有真实 100 份 / 868 块 / 80 题、A/B/C 与标定结果；D01 漏召已定位并修复；扩库后覆盖率代理漏拒变多，已通过 L2 提示词校准与 temperature=0 修复（80 题下拒答 F1=1.000、误拒 1 道边界题）；`hybrid_rerank` 的 Recall@5 仍为 1.000 |
+| 自动化测试 | ✅ 达成 | `tests/` 21 个 pytest 用例（约 2 s），覆盖接口契约、三模式、拒答、SSE 事件顺序与 4 条历史问题回归；测试用临时索引并禁用 LLM，不污染 `data/` |
 | Docker Compose + 公网 demo + README 架构图 | ⚠️ 部分达成 | Docker Compose 与容器内三接口已实测，架构图见下；只剩公网 demo 未部署（需要部署账号与公网访问控制） |
 
 **架构图**（一次查询的链路）：
