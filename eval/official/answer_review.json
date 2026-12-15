@@ -1,22 +1,29 @@
 {
   "reviewed_at": "2026-12-15",
   "reviewer": "Kimi-K3.1-Pro 逐题阅读问题、答案与引用依据；非政策业务专家终审",
-  "source_csv": "eval\\results\\official100-generated-clean-20261215.csv",
-  "scope": "67 道已作答的有答案题；不含 12 道无答案题与 T38 证据缺口拒答",
-  "method": "逐题阅读问题与答案，核对政策条件、对象、数值、日期、比例和否定结论；引用级数字由 answer_audit_report.json 在同一语料索引上重放核验。日期清洗后的新结果中，36 道变化答案全部重新复核，31 道未变化答案沿用上一轮复核",
+  "source_csv": "eval\\results\\official100-generated-age-synonyms-20261215.csv",
+  "scope": "66 道已作答的有答案题；另核查 T11/T32 误拒与 T18 漏拒",
+  "method": "34 道文本变化答案全部逐题复核，35 道未变化的已答有答案题沿用上一轮；核对政策条件、对象、数值、日期、比例和否定结论；数字与引用由 answer_audit_report.json 在同一语料索引重放核验",
   "summary": {
-    "reviewed": 67,
-    "fact_pass": 67,
+    "reviewed_answered_answerable": 66,
+    "fact_pass": 66,
     "fact_errors": 0,
-    "changed_answers_reviewed": 36,
-    "unchanged_answers_carried_forward": 31,
-    "citation_warnings": 3,
+    "false_refusals": [
+      "T11",
+      "T32"
+    ],
+    "false_accepts": [
+      "T18"
+    ],
+    "changed_answers_reviewed": 34,
+    "unchanged_answered_carried_forward": 35,
     "citation_warning_questions": [
       "D21",
-      "D31",
-      "D39"
+      "D22",
+      "D39",
+      "T18"
     ],
-    "conclusion": "67 道答案未发现数值、对象、条件或结论错误；D21/D31/D39 为引用完整性提醒，不影响事实正确性"
+    "conclusion": "66 道已答有答案题未发现事实错误；T38 已正确作答。T11/T32 为本轮 L2 采样误拒，T18 为漏拒，均如实保留，不通过调阈值或挑选重跑结果美化"
   },
   "answers": [
     {
@@ -24,6 +31,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -31,6 +39,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -38,6 +47,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -45,6 +55,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -52,6 +63,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -59,6 +71,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -66,6 +79,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -73,6 +87,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -80,6 +95,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -87,6 +103,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -94,6 +111,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -101,6 +119,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -108,6 +127,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -115,6 +135,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -122,6 +143,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -129,6 +151,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -136,6 +159,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -143,6 +167,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -150,6 +175,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -157,6 +183,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -164,6 +191,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -171,6 +199,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -178,6 +207,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -185,6 +215,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -192,6 +223,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -199,20 +231,23 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
       "id": "T11",
       "split": "test",
-      "fact_status": "pass",
-      "citation_status": "pass",
-      "note": ""
+      "fact_status": "refused",
+      "citation_status": "not_applicable",
+      "changed_from_previous": true,
+      "note": "本轮 L2 误拒；检索证据可答，无答案文本可供事实复核"
     },
     {
       "id": "T12",
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -220,6 +255,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -227,6 +263,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -234,6 +271,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -241,6 +279,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -248,13 +287,15 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "warning",
-      "note": "“租金补贴最长累计不超过36个月”的摘要句未单独标引用，随后条件句已有 [1]；事实无误。"
+      "changed_from_previous": true,
+      "note": ""
     },
     {
       "id": "D22",
       "split": "dev",
       "fact_status": "pass",
-      "citation_status": "pass",
+      "citation_status": "warning",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -262,6 +303,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -269,6 +311,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -276,6 +319,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -283,6 +327,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -290,6 +335,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -297,6 +343,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -304,6 +351,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -311,20 +359,23 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
       "id": "D31",
       "split": "dev",
       "fact_status": "pass",
-      "citation_status": "warning",
-      "note": "三级残疾人每月60元的短句未单独标引用，同句后半与后续段落已有 [2][3]；事实无误。"
+      "citation_status": "pass",
+      "changed_from_previous": true,
+      "note": "基础标准60/50与2025年累计提高后的80/70均已区分时间口径"
     },
     {
       "id": "D32",
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -332,6 +383,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -339,6 +391,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -346,6 +399,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -353,6 +407,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -360,6 +415,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -367,6 +423,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -374,6 +431,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -381,6 +439,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -388,6 +447,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -395,6 +455,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -402,20 +463,23 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
       "id": "T32",
       "split": "test",
-      "fact_status": "pass",
-      "citation_status": "pass",
-      "note": ""
+      "fact_status": "refused",
+      "citation_status": "not_applicable",
+      "changed_from_previous": true,
+      "note": "本轮 L2 误拒；检索证据可答，无答案文本可供事实复核"
     },
     {
       "id": "D34",
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -423,6 +487,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -430,6 +495,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -437,6 +503,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -444,6 +511,7 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -451,13 +519,15 @@
       "split": "dev",
       "fact_status": "pass",
       "citation_status": "warning",
-      "note": "关于2026年6月30日/7月1日及年满80周岁的补充句未标引用，数字均可在引用片段找到；事实无误。"
+      "changed_from_previous": true,
+      "note": ""
     },
     {
       "id": "T34",
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -465,6 +535,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
     },
     {
@@ -472,6 +543,7 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
     },
     {
@@ -479,14 +551,32 @@
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": false,
       "note": ""
+    },
+    {
+      "id": "T38",
+      "split": "test",
+      "fact_status": "pass",
+      "citation_status": "pass",
+      "changed_from_previous": true,
+      "note": "年龄词形改写后目标片段进入 Top5；男60、女58与 S33 原文一致"
     },
     {
       "id": "T39",
       "split": "test",
       "fact_status": "pass",
       "citation_status": "pass",
+      "changed_from_previous": true,
       "note": ""
+    }
+  ],
+  "false_accept_review": [
+    {
+      "id": "T18",
+      "question": "成都职工生育津贴按什么公式计算？",
+      "answer": "生育津贴标准按照所在用人单位上年度职工月平均工资计发 [1]。参保女职工享受国家法定产假和计划生育手术休假期间的生育津贴待遇，应享尽享 [1]。对财政供养人员，生育保险基金不予支付生育津贴 [1]。享受生育津贴待遇所需满足的连续参保缴费时长原则上不超过12个月；参保人在省内跨统筹地区流动的，缴费时长连续计算，在新参保地申领生育津贴，具体标准和方式由申领地确定 [1][2]。",
+      "review": "应拒答但本轮作答；答案未给出完整津贴公式，拒答判定失败，非检索召回提升导致"
     }
   ]
 }
