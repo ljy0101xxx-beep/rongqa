@@ -1,6 +1,8 @@
 import hashlib
 import json
+import secrets
 import time
+from collections import deque
 from pathlib import Path
 
 from fastapi import (
@@ -9,6 +11,7 @@ from fastapi import (
     File,
     Form,
     HTTPException,
+    Request,
     UploadFile,
     status,
 )
@@ -46,6 +49,35 @@ router = APIRouter()
 
 _store: ChunkStore | None = None
 _service: RetrievalService | None = None
+
+_rate_buckets: dict[str, deque[float]] = {}
+
+
+def require_app_token(request: Request, settings: Settings = Depends(get_settings)) -> None:
+    """配置 APP_TOKEN 后，上传接口必须携带 X-App-Token 头，防止公网匿名写入。"""
+    if not settings.app_token:
+        return
+    provided = request.headers.get("x-app-token", "")
+    if not secrets.compare_digest(provided.encode(), settings.app_token.encode()):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="缺少或错误的 X-App-Token 请求头"
+        )
+
+
+def rate_limit_query(request: Request, settings: Settings = Depends(get_settings)) -> None:
+    """按 IP 限流 /query（RATE_LIMIT_PER_MIN 次/分钟，0 不限），内存滑动窗口。"""
+    if settings.rate_limit_per_min <= 0:
+        return
+    ip = request.client.host if request.client else "unknown"
+    now = time.monotonic()
+    bucket = _rate_buckets.setdefault(ip, deque())
+    while bucket and now - bucket[0] > 60.0:
+        bucket.popleft()
+    if len(bucket) >= settings.rate_limit_per_min:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="请求过于频繁，请稍后再试"
+        )
+    bucket.append(now)
 
 
 def get_store(settings: Settings = Depends(get_settings)) -> ChunkStore:
@@ -173,6 +205,7 @@ def _ingest(
     "/upload",
     response_model=UploadResponse,
     status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_app_token)],
     summary="上传政策文档（PDF / HTML / TXT / MD）",
 )
 async def upload(
@@ -201,6 +234,7 @@ async def upload(
 @router.post(
     "/upload/batch",
     response_model=BatchUploadResponse,
+    dependencies=[Depends(require_app_token)],
     summary="批量上传（逐文件回执，失败进清单）",
 )
 async def upload_batch(
@@ -518,7 +552,12 @@ def _stream_events(payload: QueryRequest, settings: Settings, service: Retrieval
     )
 
 
-@router.post("/query", response_model=QueryResponse, summary="政策问答（三层拒答 + 引用溯源）")
+@router.post(
+    "/query",
+    response_model=QueryResponse,
+    dependencies=[Depends(rate_limit_query)],
+    summary="政策问答（三层拒答 + 引用溯源）",
+)
 def query(
     payload: QueryRequest,
     settings: Settings = Depends(get_settings),

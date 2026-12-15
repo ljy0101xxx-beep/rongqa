@@ -59,6 +59,11 @@ class Settings(BaseSettings):
 
     max_upload_mb: int = 20
 
+    # 公网部署：上传口令 / 查询限流 / 首启灌库（本地默认全关，行为不变）
+    app_token: str = ""
+    rate_limit_per_min: int = 0
+    seed_corpus_dir: str = ""
+
     @property
     def llm_configured(self) -> bool:
         return bool(self.llm_api_key)

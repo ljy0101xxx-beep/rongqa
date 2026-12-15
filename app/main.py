@@ -7,6 +7,8 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import router
 from app.config import get_settings
+from app.index.store import ChunkStore
+from app.seed import seed_if_empty
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
@@ -14,7 +16,13 @@ STATIC_DIR = BASE_DIR / "static"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    get_settings().ensure_dirs()
+    settings = get_settings()
+    settings.ensure_dirs()
+    if settings.seed_corpus_dir:
+        store = ChunkStore(settings.resolve(settings.index_file))
+        added = seed_if_empty(store, settings)
+        if added:
+            print(f"[seed] 索引为空，已从 {settings.seed_corpus_dir} 灌入 {added} 份政策")
     yield
 
 

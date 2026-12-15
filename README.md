@@ -45,6 +45,7 @@ pip install -r requirements-dev.txt
 - 文号、生效日期、发文机关若未显式传入，会从正文正则兜底识别
 - 正文 sha256 相同的文件返回 **409**，不重复入库
 - 格式不支持 415、空文件 400、解析不出文本 422（扫描件需 OCR，本期未接入）
+- 设置 `APP_TOKEN` 后上传必须带请求头 `X-App-Token: <token>`，否则 401（公网部署防匿名写入）
 
 ```powershell
 curl.exe -X POST http://127.0.0.1:8000/upload ``
@@ -98,6 +99,8 @@ curl.exe -X POST http://127.0.0.1:8000/upload ``
 
 拒答时 `refused=true`、`refuse_reason` 标明是哪一层触发、`citations` 为空、`answer` 为固定话术。
 
+公网部署时可设 `RATE_LIMIT_PER_MIN` 按 IP 限制每分钟 /query 次数，超限返回 429；`APP_TOKEN` / `RATE_LIMIT_PER_MIN` 未设置（默认空 / 0）时不生效。
+
 ### SSE 流式（`stream=true`）
 
 事件顺序：先逐段吐字，再补引用卡片，最后收尾。配置 LLM 后，`token` 直接来自模型增量输出。
@@ -127,6 +130,15 @@ docker compose up --build     # API 监听 8000，data/ 与 logs/ 挂到宿主�
 
 `docker-compose.yml` 只起 API 一个服务，索引仍走 JSON 落盘（没有 pgvector），会从项目 `.env` 读取 LLM 配置。2026-12-15 已用 `rongqa-rag:0.2.0` 重建容器 `rongqa-api-1` 并重新入库：**100 份官方政策 + 5 篇冒烟样例，共 105 篇 / 879 块**；入库回执为成功 1、重复 99、失败 0（此前首轮成功 69、重复 31、失败 0），正文 hash 去重正常。`/health` 返回 `llm_configured=true`，`/ui/` 与 `/docs` 均 200；真实 `/query` 已验证 T30 日期、T34 国家条例、D34 套数认定及 D40/T40/T38 拒答；SSE 实测 24 个 token 事件 + 引用 + done，首字 1185 ms。
 
+镜像已内置 100 份官方语料（`seed/policies/`）：`SEED_CORPUS_DIR` 指向它时，首启若索引为空会按 manifest 自动灌库（实测 100 篇 / 868 块，约 30 s），索引已有数据则跳过；构建期 pip 默认走清华镜像。公网部署环境变量见 `.env.example`：`APP_TOKEN`（上传口令）、`RATE_LIMIT_PER_MIN`（每 IP 每分钟 /query 上限）。
+
+### 公网部署（轻量应用服务器）
+
+1. 买一台轻量应用服务器（阿里云 / 腾讯云，Ubuntu 22.04，2 核 2G 起步），控制台防火墙放行 TCP 8000；域名 + 80/443 需 ICP 备案，演示期直接用 `http://<公网IP>:8000`。
+2. 本机打包（排除密钥与本地数据）并上传：`tar -czf rongqa-deploy.tar.gz --exclude=.venv --exclude=.git --exclude=data --exclude=logs --exclude=models --exclude=.env --exclude=eval/results --exclude=eval/official/unparsed .`，然后 `scp rongqa-deploy.tar.gz root@<公网IP>:/opt/`。
+3. 服务器上 `mkdir -p /opt/rongqa && tar -xzf /opt/rongqa-deploy.tar.gz -C /opt/rongqa`，`cp .env.example .env` 后填 `LLM_API_KEY`、`APP_TOKEN`（`openssl rand -base64 24`）、`RATE_LIMIT_PER_MIN=10`，最后 `docker compose up -d --build`。
+4. 首启灌库约 30–60 s，`docker compose logs -f api` 看到 `[seed]` 即完成；`curl http://127.0.0.1:8000/health` 应为 100 篇 / 868 块，浏览器开 `http://<公网IP>:8000/ui/`。更新代码后重新打包上传再 `docker compose up -d --build`。
+
 ## 目录结构
 
 ```
@@ -136,6 +148,7 @@ docker compose up --build     # API 监听 8000，data/ 与 logs/ 挂到宿主�
 │   ├── config.py            # 参数集中管理（切分 / TopK / τ / 模型）
 │   ├── schemas.py           # 请求响应模型
 │   ├── trace.py             # JSONL 查询日志
+│   ├── seed.py              # 首启空索引灌库（SEED_CORPUS_DIR，公网部署用）
 │   ├── api/routes.py        # /health /upload /upload/batch /query（含 SSE）
 │   ├── static/index.html    # 演示前端：答案 + 可点开的引用卡片
 │   ├── ingest/
@@ -179,6 +192,7 @@ docker compose up --build     # API 监听 8000，data/ 与 logs/ 挂到宿主�
 ├── tests/
 │   ├── conftest.py          # 临时索引 + 强制禁用 LLM 的夹具，不碰 data/ 与 logs/
 │   ├── test_api.py          # 健康检查、上传/409/415/400、三模式、拒答、SSE 事件顺序
+│   ├── test_concurrency.py  # 并发检索与索引重建同时发生，不读到半成品索引
 │   └── test_units.py        # 清洗、HTML 提前闭合、L3 引用校验、文号/生效日期识别
 ├── requirements.txt
 ├── requirements-dev.txt     # 可选：pytest，仅跑测试需要
@@ -567,7 +581,7 @@ PDF/HTML/TXT ──parse──► clean ──chunk(500/80 + 条款边界)──
                         answer + citations(char 偏移) → trace.jsonl
 ```
 
-**下一步优先级**：① 吞吐：压测显示单进程约 25 rps、并发只换来线性延迟，下一步用 `uvicorn --workers N` 或把检索主体移到 numpy / 原生索引后复测，并把「索引重建期间服务不可用」改成后台重建 + 热切换；② T18 这类「语料只给计发标准、题目问完整公式」的边界题：先在 dev 补一道同类题（问计发标准）作为标定锚点，再决定是补提示词规则「语料给出计发标准即视为可答」还是补语料；不要在 test 单题上反复试温度或重跑；③ 把 D03 / D22 / D39 的 12 处「数字有依据但句子未标引用」纳入生成回归观察，暂不改提示词；④ 采集链路可复现性：`cds.sczwfw.gov.cn` IPv6 优先解析会让 `httpx` 握手超时（`curl.exe` 正常），需给 `fetch_policies.py` 加 IPv4 优先解析；成都三个局官网 HTML 仍被瑞数 412，继续补人才/公积金方向只能靠浏览器渲染或官方公报 PDF；⑤ 把覆盖率代理换成「证据 + 模型」双闸门后复标 τ，bge-reranker 也解决不了「同主题无答案」误判；⑥ 若后续有 GPU 或 ONNX int8 环境，用现成开关复测 bge；⑦ 选择有账号的部署平台，补公网 demo、限流和访问控制。生产容器已于 2026-12-15 完成 100 份政策重建与端到端复测（105 篇 / 879 块）；年龄同义改写、temperature=0 默认值与并发修复尚未部署，需明确授权后重建容器生效。
+**下一步优先级**：① 吞吐：压测显示单进程约 25 rps、并发只换来线性延迟，下一步用 `uvicorn --workers N` 或把检索主体移到 numpy / 原生索引后复测，并把「索引重建期间服务不可用」改成后台重建 + 热切换；② T18 这类「语料只给计发标准、题目问完整公式」的边界题：先在 dev 补一道同类题（问计发标准）作为标定锚点，再决定是补提示词规则「语料给出计发标准即视为可答」还是补语料；不要在 test 单题上反复试温度或重跑；③ 把 D03 / D22 / D39 的 12 处「数字有依据但句子未标引用」纳入生成回归观察，暂不改提示词；④ 采集链路可复现性：`cds.sczwfw.gov.cn` IPv6 优先解析会让 `httpx` 握手超时（`curl.exe` 正常），需给 `fetch_policies.py` 加 IPv4 优先解析；成都三个局官网 HTML 仍被瑞数 412，继续补人才/公积金方向只能靠浏览器渲染或官方公报 PDF；⑤ 把覆盖率代理换成「证据 + 模型」双闸门后复标 τ，bge-reranker 也解决不了「同主题无答案」误判；⑥ 若后续有 GPU 或 ONNX int8 环境，用现成开关复测 bge；⑦ 公网 demo：部署前置已完成——镜像内置语料 + 首启自动灌库、`APP_TOKEN` 上传口令、/query 每 IP 限流，均已用临时容器端到端验证（100 篇 / 868 块、401 / 429 生效），待选定轻量应用服务器后按「公网部署」一节上线。生产容器已于 2026-12-15 完成 100 份政策重建与端到端复测（105 篇 / 879 块）；年龄同义改写、temperature=0 默认值与并发修复尚未部署，需明确授权后重建容器生效。
 
 ## 数据来源与合规
 
