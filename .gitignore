@@ -16,3 +16,7 @@ data/index/*
 !data/index/.gitkeep
 eval/results/*
 !eval/results/.gitkeep
+# 个人简历/面试材料，不入库
+简历*.docx
+蓉答面试问答.docx
+问数面试问答.docx

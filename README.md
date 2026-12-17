@@ -9,7 +9,7 @@
 ## 快速开始
 
 ```powershell
-cd C:\Users\Jy\Desktop\蓉答
+cd rongqa                                                      # 进入项目根目录
 .\.venv\Scripts\Activate.ps1                                   # 环境已建好，重建用：python -m venv .venv
 pip install -r requirements.txt
 Copy-Item .env.example .env                                    # 按需改阈值 / 模型
